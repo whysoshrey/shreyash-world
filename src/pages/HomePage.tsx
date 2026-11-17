@@ -144,7 +144,7 @@ function Home({ content }: { content: Content }) {
             <h2 id="desk-title" className="deskSection__title">Pick up a project</h2>
             <p className="deskSection__lede">
               Prints from the archive: factory floor, sales floor and campaign, side by side. Blue-grey cards are operations, red is
-              merchandising, cream is brand and product. Hover to lift one, click to open it.
+              merchandising, cream is brand and product. <span className="onFine">Hover to lift one, click to open it.</span><span className="onCoarse">Swipe through, tap one to open it.</span>
             </p>
           </header>
           <Desk work={work} />
