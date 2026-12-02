@@ -179,7 +179,7 @@ function CaseStudy(props: { item: WorkItem; work: WorkItem[]; total: number; pre
       body: (
         <Glance
           g={{
-            what: "A speculative go-to-market concept for Cartier told through two worlds: the Rogue campaign platform and a Cartier × Maybach mobile gallery.",
+            what: "A speculative go-to-market concept for Cartier told through two worlds: the Rogue campaign platform and Concours de Formes, a Cartier × Mercedes-Maybach pop-up.",
             role: "Visual moodboarding, ideation, creative direction and feasibility checks",
             where: "Speculative brand concept; not client work",
             why: "To show how a heritage maison could reach a younger, culture-led luxury buyer without diluting its codes, across editorial, out-of-home, digital and experiential touchpoints.",
@@ -488,10 +488,10 @@ function CartierWorlds() {
       </Link>
       <Link to="/work/cartier-gtm-redirection/maybach" state={{ fromMaybachLoader: true }} className="mediaCard">
         <span className="mediaCard__img">
-          <img src={asset("/assets/web/maybach-poster.webp")} alt="Render of the Cartier × Maybach vehicle from the 3D model" loading="lazy" />
+          <img src={asset("/concours/hero.webp")} alt="Concept render of the Concours de Formes exhibit frontage at dusk" loading="lazy" />
         </span>
         <span className="mediaCard__meta">
-          <span className="label">Mobile luxury gallery</span>
+          <span className="label">Concours de Formes</span>
           <span className="mediaCard__title">Cartier × Maybach</span>
           <span className="mediaCard__cta">Enter <Arrow dir="e" /></span>
         </span>

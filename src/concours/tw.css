@@ -1,0 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400&family=Fira+Sans:wght@300;400&display=swap");
+
+/* The parts of Tailwind's preflight this page relies on, scoped to the case study. */
+.cdf *, .cdf *::before, .cdf *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: currentColor; }
+.cdf svg, .cdf video, .cdf canvas { display: block; }
+.cdf input, .cdf select, .cdf textarea { font: inherit; color: inherit; }
+.cdf summary { list-style: none; }
+.cdf summary::-webkit-details-marker { display: none; }
+.cdf h1, .cdf h2, .cdf h3, .cdf h4, .cdf p, .cdf blockquote { margin: 0; font-weight: inherit; font-size: inherit; }
+
+@tailwind utilities;

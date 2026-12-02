@@ -18,7 +18,7 @@ const CartierMaybachPage = lazy(() => import("./pages/CartierMaybachPage").then(
 const CartierRoguePage = lazy(() => import("./pages/CartierRoguePage").then((m) => ({ default: m.CartierRoguePage })));
 
 function Campaign(props: { which: "rogue" | "maybach" }) {
-  const label = props.which === "rogue" ? "Cartier Rogue" : "Cartier × Maybach";
+  const label = props.which === "rogue" ? "Cartier Rogue" : "Concours de Formes: Cartier × Mercedes-Maybach";
   return (
     <PageShell title={`${label} — Shreyash Ojha`} curtainLabel={label} tone="campaign">
       <Suspense fallback={<LoadingScreen />}>{props.which === "rogue" ? <CartierRoguePage /> : <CartierMaybachPage />}</Suspense>

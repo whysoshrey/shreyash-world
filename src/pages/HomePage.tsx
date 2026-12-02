@@ -205,8 +205,8 @@ function Home({ content }: { content: Content }) {
           </h2>
           <Reveal>
             <p className="feature__lede">
-              A go-to-market redirection told through two worlds: an editorial campaign platform and a mobile luxury gallery staged in a
-              Maybach.
+              A go-to-market redirection told through two worlds: an editorial campaign platform and Concours de Formes, a Cartier ×
+              Mercedes-Maybach pop-up in three acts.
             </p>
           </Reveal>
         </header>
@@ -226,12 +226,12 @@ function Home({ content }: { content: Content }) {
           <Reveal className="feature__card" delay={0.08}>
             <Link to="/work/cartier-gtm-redirection/maybach" state={{ fromMaybachLoader: true }} className="mediaCard">
               <span className="mediaCard__img">
-                <img src={asset("/assets/web/maybach-poster.webp")} alt="Render of the Cartier × Maybach vehicle from the 3D model" loading="lazy" />
+                <img src={asset("/concours/hero.webp")} alt="Concept render of the Concours de Formes exhibit frontage at dusk" loading="lazy" />
               </span>
               <span className="mediaCard__meta">
                 <span className="mediaCard__title">Cartier × Maybach</span>
-                <span className="mediaCard__sub">Activation · interactive 3D</span>
-                <span className="mediaCard__cta">Explore the vehicle <Arrow /></span>
+                <span className="mediaCard__sub">Concours de Formes · convoy, exhibit, salon</span>
+                <span className="mediaCard__cta">Open the case study <Arrow /></span>
               </span>
             </Link>
           </Reveal>

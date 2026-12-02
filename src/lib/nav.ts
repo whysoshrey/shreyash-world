@@ -28,7 +28,7 @@ export const CHAPTERS: Record<string, Chapter[]> = {
   [CARTIER_ID]: [
     { to: `/work/${CARTIER_ID}`, label: "Overview", blurb: "The go-to-market redirection: brief, approach and the two worlds." },
     { to: ROGUE_PATH, label: "Rogue campaign", blurb: "Campaign language, framework and rollout across editorial, out-of-home and digital." },
-    { to: MAYBACH_PATH, label: "Maybach activation", blurb: "A mobile Cartier gallery on a Maybach: the 3D model, the film and the activation plan." },
+    { to: MAYBACH_PATH, label: "Concours de Formes", blurb: "Cartier × Mercedes-Maybach: a co-created pop-up in three acts, with the convoy, the exhibit, the salon and the business case." },
   ],
 };
 
