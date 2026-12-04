@@ -4426,3 +4426,24 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: rgba(22, 48, 
   .fact__value { font-size: 34px; white-space: normal; }
   .fact__label { font-size: 14px; line-height: 1.35; }
 }
+
+/* portrait beside the name: a print on wide screens, set into the cover on phones */
+.leadPrint--portrait { width: clamp(200px, 15.5vw, 250px); top: 2%; left: 0; }
+.leadPrint--portrait img { aspect-ratio: 4 / 5; object-position: center 22%; }
+.lead__portrait { display: none; }
+@media (max-width: 900px) {
+  .leadPrint--portrait { display: none; }
+  .lead__cover { position: relative; }
+  .lead__portrait {
+    display: block;
+    float: right;
+    width: 34%;
+    max-width: 170px;
+    margin: 4px 0 10px 14px;
+    padding: 5px 5px 0;
+    background: var(--cream);
+    transform: rotate(3deg);
+    box-shadow: 6px 6px 0 var(--red);
+  }
+  .lead__portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 22%; display: block; padding-bottom: 5px; }
+}

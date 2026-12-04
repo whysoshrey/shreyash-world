@@ -2,7 +2,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { asset } from "../../lib/projects";
-import { ROGUE_PATH } from "../../lib/nav";
+import { CARTIER_ID } from "../../lib/nav";
 
 /**
  * The first screen, built like the reference cover lying on a desk:
@@ -22,10 +22,10 @@ type Print = {
 };
 
 const PRINTS: Print[] = [
-  { key: "rogue", to: ROGUE_PATH, caption: "Cartier Rogue, campaign concept", depth: 0.9, rotate: 4, img: "/assets/web/art-keyart-mask.webp", alt: "Cartier Rogue key art: a model in a jewelled mask holding a raw crystal" },
+  { key: "rogue", to: `/work/${CARTIER_ID}`, caption: "Cartier × Mercedes-Maybach concept", depth: 0.9, rotate: 4, img: "/assets/web/art-keyart-mask.webp", alt: "Cartier Rogue key art: a model in a jewelled mask holding a raw crystal" },
   { key: "agv", to: "/work/ops-1", caption: "Autonomous WIP robot, Shahi Exports", depth: 0.55, rotate: -5, img: "/assets/web/agv-assembled.webp", alt: "Render of the autonomous WIP-movement robot" },
   { key: "waste", to: "/work/ops-3", caption: "Welspun India", depth: 0.75, rotate: -2.5, figure: "300 kg", note: "a day: proposed waste reduction" },
-  { key: "maybach", to: "/work/cartier-gtm-redirection/maybach", caption: "Cartier × Maybach concept, film still", depth: 0.4, rotate: 3, img: "/assets/web/art-film-maybach.webp", alt: "Film still of the Cartier × Maybach car at night" },
+  { key: "portrait", to: "/about", caption: "Shreyash Ojha", depth: 0.4, rotate: 3, img: "/assets/web/portrait.webp", alt: "Portrait of Shreyash Ojha in a black jacket and shirt" },
 ];
 
 function useLayer(depth: number, scroll: MotionValue<number>, px: MotionValue<number>, py: MotionValue<number>, still: boolean) {
@@ -70,6 +70,9 @@ export function Lead(props: { tag: string; name: ReactNode; value: string; actio
         initial={still ? false : { opacity: 0, rotate: 0 }} animate={{ opacity: 1, rotate: 2.2, transition: { delay: 0.35, duration: 0.7, ease: [0.23, 1, 0.32, 1] } }} />
 
       <motion.div className="lead__cover" style={{ x: cover.x, y: cover.y }}>
+        <Link to="/about" className="lead__portrait" aria-label="About Shreyash Ojha">
+          <img src={asset("/assets/web/portrait.webp")} alt="Portrait of Shreyash Ojha in a black jacket and shirt" />
+        </Link>
         <p className="lead__tag">{props.tag}</p>
         <h1 id="hero-name" className="lead__name">{props.name}</h1>
         <p className="lead__value">{props.value}</p>

@@ -24,13 +24,7 @@ export const ROGUE_PATH = `/work/${CARTIER_ID}/rogue`;
 export const MAYBACH_PATH = `/work/${CARTIER_ID}/maybach`;
 
 /** Projects told across more than one page. */
-export const CHAPTERS: Record<string, Chapter[]> = {
-  [CARTIER_ID]: [
-    { to: `/work/${CARTIER_ID}`, label: "Overview", blurb: "The go-to-market redirection: brief, approach and the two worlds." },
-    { to: ROGUE_PATH, label: "Rogue campaign", blurb: "Campaign language, framework and rollout across editorial, out-of-home and digital." },
-    { to: MAYBACH_PATH, label: "Concours de Formes", blurb: "Cartier × Mercedes-Maybach: a co-created pop-up in three acts, with the convoy, the exhibit, the salon and the business case." },
-  ],
-};
+export const CHAPTERS: Record<string, Chapter[]> = {};
 
 /** Which multi-part project (if any) a path belongs to, and where in it we are. */
 export function chapterOf(pathname: string): { projectId: string; chapters: Chapter[]; index: number } | null {
