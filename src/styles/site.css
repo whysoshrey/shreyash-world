@@ -4447,3 +4447,14 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: rgba(22, 48, 
   }
   .lead__portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 22%; display: block; padding-bottom: 5px; }
 }
+
+/* Cartier GTM: pages that take on a direction's theme colour */
+.page--themed .crumbs li, .page--themed .crumbs a, .page--themed .crumbs li[aria-current],
+.page--themed .chapters__name, .page--themed .chapters__pos { color: #fff; }
+.page--themed .crumbs a { text-decoration-color: rgba(255, 255, 255, 0.4); }
+.page--themed .crumbs li + li::before { color: rgba(255, 255, 255, 0.45); }
+.page--themed .chapters__list { background: rgba(255, 255, 255, 0.14); }
+.page--themed .chapters__tab { color: #fff; }
+.page--themed .chapters__tab.is-current { background: #fff; color: #000; }
+@media (hover: hover) and (pointer: fine) { .page--themed .chapters__tab:not(.is-current):hover { background: rgba(255, 255, 255, 0.22); } }
+.page--themed .pager__title { color: #fff; }

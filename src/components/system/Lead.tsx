@@ -2,7 +2,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { asset } from "../../lib/projects";
-import { CARTIER_ID } from "../../lib/nav";
+import { ROGUE_PATH } from "../../lib/nav";
 
 /**
  * The first screen, built like the reference cover lying on a desk:
@@ -22,7 +22,7 @@ type Print = {
 };
 
 const PRINTS: Print[] = [
-  { key: "rogue", to: `/work/${CARTIER_ID}`, caption: "Cartier × Mercedes-Maybach concept", depth: 0.9, rotate: 4, img: "/assets/web/art-keyart-mask.webp", alt: "Cartier Rogue key art: a model in a jewelled mask holding a raw crystal" },
+  { key: "rogue", to: ROGUE_PATH, caption: "Cartier Rogue, campaign concept", depth: 0.9, rotate: 4, img: "/assets/web/art-keyart-mask.webp", alt: "Cartier Rogue key art: a model in a jewelled mask holding a raw crystal" },
   { key: "agv", to: "/work/ops-1", caption: "Autonomous WIP robot, Shahi Exports", depth: 0.55, rotate: -5, img: "/assets/web/agv-assembled.webp", alt: "Render of the autonomous WIP-movement robot" },
   { key: "waste", to: "/work/ops-3", caption: "Welspun India", depth: 0.75, rotate: -2.5, figure: "300 kg", note: "a day: proposed waste reduction" },
   { key: "portrait", to: "/about", caption: "Shreyash Ojha", depth: 0.4, rotate: 3, img: "/assets/web/portrait.webp", alt: "Portrait of Shreyash Ojha in a black jacket and shirt" },

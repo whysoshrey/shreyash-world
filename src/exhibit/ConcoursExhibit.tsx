@@ -2,7 +2,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { asset } from "../lib/projects";
+import { ROGUE_PATH } from "../lib/nav";
 import "./cartier-exhibit.css";
+import { THEME, usePageTheme } from "./theme";
 
 /*
  * Cartier GTM, rebuilt as one exhibit page.
@@ -392,7 +394,9 @@ function Acts() {
 
 /* ---------- Page ---------- */
 
-export function CartierExhibit() {
+export function ConcoursExhibit() {
+  const root = useRef<HTMLElement>(null);
+  usePageTheme(THEME.concours, root);
   const { hash } = useLocation();
   useEffect(() => {
     const h = hash.slice(1);
@@ -402,7 +406,7 @@ export function CartierExhibit() {
   }, [hash]);
 
   return (
-    <article className="cx">
+    <article className="cx" ref={root}>
       <header className="cx-hero">
         <div className="cx-hero__copy">
           <p className="cx-hero__kicker">Cartier × Mercedes-Maybach</p>
@@ -527,8 +531,8 @@ export function CartierExhibit() {
           <a className="cx-btn cx-btn--ghost" href={FILM} target="_blank" rel="noreferrer">
             Watch the film
           </a>
-          <Link className="cx-link" to="/work">
-            Back to all work
+          <Link className="cx-link" to={ROGUE_PATH}>
+            See the other direction, Cartier Rogue
           </Link>
         </div>
       </section>

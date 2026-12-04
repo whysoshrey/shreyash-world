@@ -3,6 +3,7 @@ import { DocViewer } from "./components/site/DocViewer";
 import { Suspense, lazy, useEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigationType, useParams } from "react-router-dom";
 import { LoadingScreen, PageShell } from "./components/site/PageShell";
+import { ChapterPager } from "./components/site/Wayfinder";
 import { ContentProvider, useContentState } from "./lib/content";
 import { AboutPage } from "./pages/AboutPage";
 import { CaseStudyPage, NotFoundBody } from "./pages/CaseStudyPage";
@@ -13,15 +14,19 @@ import { WorkPage } from "./pages/WorkPage";
 import { CARTIER_ID, MAYBACH_PATH, ROGUE_PATH, historyIndex, pageLabel, readScroll, rememberLabel, saveScroll } from "./lib/nav";
 import "./styles/site.css";
 
-const CartierExhibit = lazy(() => import("./exhibit/CartierExhibit").then((m) => ({ default: m.CartierExhibit })));
+const CartierHub = lazy(() => import("./exhibit/CartierHub").then((m) => ({ default: m.CartierHub })));
+const RogueExhibit = lazy(() => import("./exhibit/RogueExhibit").then((m) => ({ default: m.RogueExhibit })));
+const ConcoursExhibit = lazy(() => import("./exhibit/ConcoursExhibit").then((m) => ({ default: m.ConcoursExhibit })));
 
-/** Cartier GTM: one exhibit page (Rogue and Concours de Formes are stops on it). */
-function Cartier() {
+/** Cartier GTM Redirection: an overview and two campaign pages, each in its own colour. */
+function Cartier(props: { which: "hub" | "rogue" | "concours" }) {
+  const label = props.which === "rogue" ? "Cartier Rogue" : props.which === "concours" ? "Concours de Formes: Cartier × Mercedes-Maybach" : "Cartier GTM Redirection";
   return (
-    <PageShell title="Concours de Formes: Cartier × Mercedes-Maybach — Shreyash Ojha" curtainLabel="Cartier × Mercedes-Maybach">
+    <PageShell title={`${label} — Shreyash Ojha`} curtainLabel={label}>
       <Suspense fallback={<LoadingScreen />}>
-        <CartierExhibit />
+        {props.which === "rogue" ? <RogueExhibit /> : props.which === "concours" ? <ConcoursExhibit /> : <CartierHub />}
       </Suspense>
+      <ChapterPager />
     </PageShell>
   );
 }
@@ -104,16 +109,16 @@ function AnimatedRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
         <Route path="/work" element={<WorkPage />} />
-        <Route path={`/work/${CARTIER_ID}`} element={<Cartier />} />
+        <Route path={`/work/${CARTIER_ID}`} element={<Cartier which="hub" />} />
         <Route path="/work/:id" element={<WorkOrCredential />} />
         <Route path="/credentials" element={<CredentialsPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/system" element={<SystemPage />} />
-        {/* old addresses keep working: the Rogue and Concours chapters now live on the exhibit page */}
-        <Route path={ROGUE_PATH} element={<Navigate to={`/work/${CARTIER_ID}#rogue`} replace />} />
-        <Route path={MAYBACH_PATH} element={<Navigate to={`/work/${CARTIER_ID}#concours`} replace />} />
-        <Route path="/cartier-rogue" element={<Navigate to={`/work/${CARTIER_ID}#rogue`} replace />} />
-        <Route path="/cartier-maybach" element={<Navigate to={`/work/${CARTIER_ID}#concours`} replace />} />
+        <Route path={ROGUE_PATH} element={<Cartier which="rogue" />} />
+        <Route path={MAYBACH_PATH} element={<Cartier which="concours" />} />
+        {/* old addresses keep working */}
+        <Route path="/cartier-rogue" element={<Navigate to={ROGUE_PATH} replace />} />
+        <Route path="/cartier-maybach" element={<Navigate to={MAYBACH_PATH} replace />} />
         <Route path="*" element={<NotFoundBody />} />
       </Routes>
     </AnimatePresence>

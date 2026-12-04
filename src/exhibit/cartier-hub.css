@@ -1,0 +1,58 @@
+.gtm {
+  --rogue: #5c0a14;
+  --concours: #2b3df5;
+  --ink: #000;
+  --paper: #fff;
+  padding: clamp(32px, 4vw, 64px) var(--pad) clamp(56px, 7vw, 96px);
+  color: var(--blue);
+  font-family: var(--sans);
+  transition: color 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.gtm--rogue, .gtm--concours { color: #fff; }
+.gtm__title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 8vw, 128px); line-height: 0.92; letter-spacing: -0.02em; }
+.gtm__lede { max-width: 58ch; margin: 18px 0 0; font-size: 19px; line-height: 1.5; }
+.gtm__h2 { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.6vw, 52px); line-height: 1; }
+
+.gtm__doors { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); margin-top: clamp(32px, 4vw, 56px); }
+.gtmDoor {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: 28px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), filter 0.3s ease, box-shadow 0.3s ease;
+}
+.gtmDoor--rogue { background: var(--rogue); }
+.gtmDoor--concours { background: var(--concours); }
+.gtmDoor.is-dim { filter: saturate(0.25) brightness(0.75); }
+.gtmDoor:focus-visible { outline: 3px solid #ffe45c; outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .gtmDoor:hover { transform: translateY(-6px); box-shadow: 0 0 0 3px #fff; }
+  .gtmDoor:hover .gtmDoor__img img { transform: scale(1.04); }
+}
+.gtmDoor__img { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.gtmDoor__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+.gtmDoor--rogue .gtmDoor__img img { object-position: center 30%; }
+.gtmDoor__body { display: flex; flex-direction: column; gap: 10px; padding: clamp(22px, 2.6vw, 36px); }
+.gtmDoor__name { font-family: var(--serif); font-size: clamp(40px, 4.4vw, 68px); line-height: 0.95; }
+.gtmDoor--rogue .gtmDoor__name { color: #f5c542; }
+.gtmDoor--concours .gtmDoor__name { color: #ffe45c; }
+.gtmDoor__line { font-weight: 600; font-size: 18px; line-height: 1.3; }
+.gtmDoor__text { font-size: 16px; line-height: 1.5; max-width: 52ch; opacity: 0.92; }
+.gtmDoor__facts { display: grid; gap: 8px; margin: 8px 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.gtmDoor__facts span { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; font-size: 15px; }
+.gtmDoor__facts dt { opacity: 0.75; }
+.gtmDoor__facts dd { margin: 0; }
+.gtmDoor__cta { align-self: flex-start; margin-top: auto; padding: 12px 20px; border-radius: 999px; background: #fff; color: #000; font-weight: 600; font-size: 15px; }
+
+.gtm__link { max-width: 70ch; margin-top: clamp(48px, 6vw, 88px); }
+.gtm__link p { font-size: 18px; line-height: 1.55; margin: 0; }
+
+@media (max-width: 860px) {
+  .gtm__doors { grid-template-columns: 1fr; }
+  .gtmDoor__facts span { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gtmDoor, .gtmDoor__img img, .gtm { transition: none; }
+}
