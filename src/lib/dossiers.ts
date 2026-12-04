@@ -240,6 +240,7 @@ export const DOSSIERS: Record<string, Dossier> = {
     results: [
       { value: "≈ 300 kg", label: "a day of hard waste the proposal targets", how: "Reduction potential: ≈2 kg per loom × 168 looms, from the internship report; not a measured result" },
       { value: "109,500 kg", label: "a year, if implemented", how: "300 kg × 365 days; at 300 working days it would be 90,000 kg" },
+      { value: "≈ ₹6.3 crore", label: "a year of material, at the report's weaving waste cost", how: "109,500 kg × ≈₹575/kg (weaving waste of ₹291.7M across 506,986 kg in the internship report); ≈₹5.2 crore at 300 working days. A sized potential, not a result" },
       { value: "₹372.9M", label: "of waste costed across five units", how: "Sum of the unit-wise costs in the internship report; the report does not state the period" },
     ],
     limits: [

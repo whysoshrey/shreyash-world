@@ -147,7 +147,7 @@ const ROLES: Role[] = [
     place: "Terry towel unit, Vapi",
     lines: [
       "Costed waste across five units and found weaving behind 79% of it; proposed tuck-in edges for 168 dobby looms.",
-      "Sized the proposal's potential at about 300 kg a day of unrecyclable hard waste (≈109,500 kg a year).",
+      "Sized the proposal's potential at about 300 kg a day of unrecyclable hard waste (≈109,500 kg a year, worth about ₹6.3 crore).",
     ],
     links: [{ to: "/work/ops-3", label: "Waste case" }],
   },
