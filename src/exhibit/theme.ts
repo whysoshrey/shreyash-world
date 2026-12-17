@@ -2,8 +2,8 @@ import { useEffect, type RefObject } from "react";
 
 /** Each Cartier GTM direction has one theme colour; the page around it takes that colour on. */
 export const THEME = {
-  rogue: "#5c0a14",
-  concours: "#2b3df5",
+  rogue: "#170709",
+  concours: "#0f0d0c",
 } as const;
 
 /** Paint the enclosing page (trail, chapter tabs and all) in a direction's colour; null returns it to paper. */

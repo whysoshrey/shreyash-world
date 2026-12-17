@@ -71,10 +71,10 @@ export const PROJECT_META: Record<string, ProjectMeta> = {
   "cartier-gtm-redirection": {
     glyph: "jewel",
     word: "Cartier",
-    figureNote: "Rogue · Maybach",
-    image: "/assets/web/rogue-3.webp",
-    imageAlt: "Cartier Rogue campaign portrait",
-    imagePosition: "60% 30%",
+    figureNote: "Concours de Formes and Rogue",
+    image: "/cartier/dashboard.webp",
+    imageAlt: "Concept render: the steel Cartier Roadster in a gold cradle in a Maybach dashboard",
+    imagePosition: "50% 50%",
     gallery: [
       g("art-keyart-mask", "Key art", "800 / 1095"),
       g("art-bracelet-macro", "Hero product — the Palisade bracelet", "1200 / 778"),

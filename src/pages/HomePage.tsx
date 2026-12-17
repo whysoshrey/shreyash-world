@@ -205,33 +205,33 @@ function Home({ content }: { content: Content }) {
           </h2>
           <Reveal>
             <p className="feature__lede">
-              A go-to-market redirection told through two worlds: an editorial campaign platform and Concours de Formes, a Cartier ×
-              Mercedes-Maybach pop-up in three acts.
+              Two campaigns for Cartier: Concours de Formes, a launch plan for the 2026 Roadster staged with Mercedes-Maybach, and Cartier Rogue,
+              the 2025 team campaign it grew from.
             </p>
           </Reveal>
         </header>
         <div className="feature__grid">
           <Reveal className="feature__card feature__card--tall">
-            <Link to="/work/cartier-gtm-redirection/rogue" className="mediaCard">
+            <Link to="/work/cartier-gtm-redirection/maybach" state={{ fromMaybachLoader: true }} className="mediaCard">
               <span className="mediaCard__img">
-                <img src={asset("/assets/web/art-mood-drape.webp")} alt="Cartier Rogue setting and mood artwork" loading="lazy" />
+                <img src={asset("/cartier/dashboard.webp")} alt="Concept render: the steel Cartier Roadster in a gold cradle in a Maybach dashboard at dusk" loading="lazy" />
               </span>
               <span className="mediaCard__meta">
-                <span className="mediaCard__title">Cartier Rogue</span>
-                <span className="mediaCard__sub">Campaign · editorial, out-of-home, digital</span>
-                <span className="mediaCard__cta">Enter the campaign <Arrow /></span>
+                <span className="mediaCard__title">Concours de Formes</span>
+                <span className="mediaCard__sub">Cartier × Mercedes-Maybach launch plan, 2026</span>
+                <span className="mediaCard__cta">Open the case study <Arrow /></span>
               </span>
             </Link>
           </Reveal>
           <Reveal className="feature__card" delay={0.08}>
-            <Link to="/work/cartier-gtm-redirection/maybach" state={{ fromMaybachLoader: true }} className="mediaCard">
+            <Link to="/work/cartier-gtm-redirection/rogue" className="mediaCard">
               <span className="mediaCard__img">
-                <img src={asset("/concours/hero.webp")} alt="Concept render of the Concours de Formes exhibit frontage at dusk" loading="lazy" />
+                <img src={asset("/cartier/earned-moment.webp")} alt="Concept render: an artist taking down her first solo-show poster, a gold bracelet on her wrist" loading="lazy" />
               </span>
               <span className="mediaCard__meta">
-                <span className="mediaCard__title">Cartier × Maybach</span>
-                <span className="mediaCard__sub">Concours de Formes · convoy, exhibit, salon</span>
-                <span className="mediaCard__cta">Open the case study <Arrow /></span>
+                <span className="mediaCard__title">Cartier Rogue</span>
+                <span className="mediaCard__sub">Team campaign, 2025</span>
+                <span className="mediaCard__cta">Enter the campaign <Arrow /></span>
               </span>
             </Link>
           </Reveal>

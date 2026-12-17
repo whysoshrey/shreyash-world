@@ -26,9 +26,9 @@ export const MAYBACH_PATH = `/work/${CARTIER_ID}/maybach`;
 /** Projects told across more than one page. */
 export const CHAPTERS: Record<string, Chapter[]> = {
   [CARTIER_ID]: [
-    { to: `/work/${CARTIER_ID}`, label: "Overview", blurb: "From a campaign to a fitting: what I set out to test, and how one idea led to the other." },
-    { to: MAYBACH_PATH, label: "Concours de Formes", blurb: "The current proposal: a Roadster lifted from a Maybach’s dashboard and fitted to the wrist, with a pilot to prove it." },
-    { to: ROGUE_PATH, label: "Cartier Rogue", blurb: "Where it started: our 2025 team campaign, and what I would change now." },
+    { to: `/work/${CARTIER_ID}`, label: "Overview", blurb: "From a campaign to a fitting: the two Cartier campaigns and how one led to the other." },
+    { to: MAYBACH_PATH, label: "Concours de Formes", blurb: "The 2026 launch plan: a Roadster lifted from a Maybach’s dashboard and fitted to the wrist." },
+    { to: ROGUE_PATH, label: "Cartier Rogue", blurb: "Where it started: our 2025 team campaign, and how I would run it now." },
   ],
 };
 
