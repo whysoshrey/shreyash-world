@@ -12,6 +12,7 @@ import { Bridge, ChapterRail } from "../components/system/Flow";
 import { useContentState } from "../lib/content";
 import { easeOutExpo } from "../lib/motion";
 import { asset, getWork, WORK_DOORS } from "../lib/projects";
+import { DESKS, DOOR_TO_DESK, deskByKey, deskSize, pick } from "../lib/desks";
 import type { Content, DoorKey } from "../lib/types";
 
 export const DISCIPLINES = [
@@ -31,14 +32,8 @@ const EVIDENCE: { value: string; unit?: string; text: string; where: string; id:
   { value: "96%", text: "review consistency in fashion-retail AI evaluation, with repeat errors down 22%", where: "Handshake AI research fellowship", id: "ai-evaluation", to: "/about#ai-evaluation" },
 ];
 
-/** Role paths. Every proof line repeats a figure or fact already published elsewhere on the site. */
-const PATHS: { label: string; proof: string; to: string; d: string }[] = [
-  { label: "Retail strategy & consumer insights", proof: "Survey research and ANOVA behind a Parsons marketplace capstone · a Mango store-to-systems intervention · demand signals logged on Bloomingdale's floor", to: "/work/merch-1", d: "merch" },
-  { label: "Merchandising & planning", proof: "Sales and inventory dashboards for three Myntra brands, built for allocation, replenishment and OTB decisions", to: "/work?d=merch", d: "merch" },
-  { label: "Apparel operations", proof: "22% less material movement in a factory pilot · a ₹400 IoT tracker that fed a 25% output gain", to: "/work?d=ops", d: "ops" },
-  { label: "AI evaluation", proof: "Fashion-retail model evaluation across 35+ taxonomies · review consistency raised to 96%", to: "/about#ai-evaluation", d: "ai" },
-  { label: "Brand & campaigns", proof: "Early-bird sellout in 30 seconds · Off-White and Cartier campaign concepts", to: "/work?d=brand", d: "brand" },
-]
+/** Role paths: one per desk on the Work page, so each opens that desk in reading order. */
+const PATHS = DESKS.map((d) => ({ label: d.label, proof: d.pitch, to: `/work?for=${d.key}`, tone: d.tone }));
 
 /** The three disciplines, presented as the three swatches of the palette. */
 const SWATCH: Record<Exclude<DoorKey, "cred">, { name: string; code: string }> = {
@@ -127,7 +122,8 @@ function Home({ content }: { content: Content }) {
         <ul className="paths__list">
           {PATHS.map((p) => (
             <li key={p.label}>
-              <Link to={p.to} className="path" data-d={p.d}>
+              <Link to={p.to} className="path" data-tone={p.tone}>
+                <span className="deskTile__swatch path__swatch" aria-hidden="true" />
                 <span className="path__label">{p.label}</span>
                 <span className="path__proof">{p.proof}</span>
                 <Arrow dir="e" className="path__arrow" />
@@ -144,7 +140,7 @@ function Home({ content }: { content: Content }) {
             <h2 id="desk-title" className="deskSection__title">Pick up a project</h2>
             <p className="deskSection__lede">
               Prints from the archive: factory floor, sales floor and campaign, side by side. Blue-grey cards are operations, red is
-              merchandising, cream is brand and product. <span className="onFine">Hover to lift one, click to open it.</span><span className="onCoarse">Swipe through, tap one to open it.</span>
+              merchandising and retail, cream is marketing and brand. <span className="onFine">Hover to lift one, click to open it.</span><span className="onCoarse">Swipe through, tap one to open it.</span>
             </p>
           </header>
           <Desk work={work} />
@@ -184,15 +180,24 @@ function Home({ content }: { content: Content }) {
             <Lines lines={["Selected work"]} />
           </h2>
           <p className="sectionHead__aside">
-            {work.length} projects across {doors.map((d) => d.title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}.
+            {work.length} projects, sorted by the job they are most relevant to.
           </p>
         </header>
-        <Reveal>
-          <WorkList items={work} />
-        </Reveal>
+        {DESKS.map((desk) => (
+          <Reveal key={desk.key} className="indexDesk">
+            <Link to={`/work?for=${desk.key}`} className="indexDesk__head" data-tone={desk.tone}>
+              <span className="deskTile__swatch" aria-hidden="true" />
+              <span className="indexDesk__label">{desk.label}</span>
+              <span className="indexDesk__open">
+                Read this desk <Arrow dir="e" />
+              </span>
+            </Link>
+            <WorkList items={pick(work, desk.primary)} />
+          </Reveal>
+        ))}
         <Reveal className="section__more">
           <Button to="/work" icon={<Arrow dir="e" />}>
-            Browse all work as a gallery
+            Open the work page
           </Button>
         </Reveal>
       </section>
@@ -251,7 +256,7 @@ function Home({ content }: { content: Content }) {
             const k = door.key as Exclude<DoorKey, "cred">;
             return (
               <Reveal as="li" key={door.key} delay={i * 0.08} className="swatches__item">
-                <Link to={`/work?d=${door.key}`} className="swatch" data-d={door.key}>
+                <Link to={`/work?for=${DOOR_TO_DESK[k]}`} className="swatch" data-d={door.key}>
                   <span className="swatch__chip">
                     <Icon name={k} size={36} />
                   </span>
@@ -262,7 +267,7 @@ function Home({ content }: { content: Content }) {
                     </span>
                     <span className="swatch__thesis">{door.thesis}</span>
                     <span className="swatch__count">
-                      {work.filter((w) => w.door.key === door.key || w.exhibit.also?.includes(door.key)).length} projects <Arrow dir="e" />
+                      {deskSize(deskByKey(DOOR_TO_DESK[k])!)} projects <Arrow dir="e" />
                     </span>
                   </span>
                 </Link>

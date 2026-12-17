@@ -4458,3 +4458,124 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: rgba(22, 48, 
 .page--themed .chapters__tab.is-current { background: #fff; color: #000; }
 @media (hover: hover) and (pointer: fine) { .page--themed .chapters__tab:not(.is-current):hover { background: rgba(255, 255, 255, 0.22); } }
 .page--themed .pager__title { color: #fff; }
+
+/* =========================================================
+   DESKS — the work, read by the job a reviewer is hiring for
+   ========================================================= */
+[data-tone="brand"] { --dt: var(--cream); --dt-on: var(--blue); }
+[data-tone="merch"] { --dt: var(--red); --dt-on: var(--cream); }
+[data-tone="ops"]   { --dt: var(--blue-2); --dt-on: var(--cream); }
+[data-tone="ai"]    { --dt: #1f1d1b; --dt-on: var(--cream); }
+
+.desks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 var(--pad);
+}
+.deskTile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 236px;
+  padding: 22px 22px 18px;
+  text-align: left;
+  color: var(--blue);
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.35s var(--ease), border-color 0.3s, transform 0.35s var(--ease), color 0.35s;
+}
+.deskTile__fill { position: absolute; inset: -1px; z-index: -1; border-radius: 6px; background: var(--dt); }
+.deskTile__swatch { display: inline-block; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--dt); box-shadow: inset 0 0 0 1px rgba(22, 48, 134, 0.18); }
+.deskTile__label { font-family: var(--serif); font-size: clamp(26px, 2.3vw, 36px); line-height: 1; letter-spacing: -0.01em; }
+.deskTile__roles { display: grid; gap: 4px; font-size: 13.5px; line-height: 1.35; color: var(--ink-2); }
+.deskTile__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.deskTile__arrow { transition: transform 0.3s var(--ease); }
+.deskTile.is-on { color: var(--dt-on); border-color: transparent; }
+.deskTile.is-on .deskTile__roles { color: inherit; opacity: 0.85; }
+.deskTile.is-on .deskTile__foot { border-top-color: color-mix(in srgb, currentColor 30%, transparent); }
+.deskTile.is-on .deskTile__swatch { background: var(--dt-on); box-shadow: none; }
+.deskTile.is-off { opacity: 0.6; }
+@media (hover: hover) and (pointer: fine) {
+  .deskTile:not(.is-on):hover { opacity: 1; border-color: var(--blue); transform: translateY(-3px); }
+  .deskTile:not(.is-on):hover .deskTile__arrow { transform: translateY(3px); }
+}
+.deskTile:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+.desksAll { padding: 0 var(--pad); margin: 18px 0 clamp(48px, 6vw, 88px); font-size: 14px; color: var(--ink-2); }
+.desksAll .uLink { font: inherit; color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer; }
+.deskView { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+/* start here: the desk's opening project */
+.startHere { padding: 0 var(--pad); margin-bottom: clamp(56px, 7vw, 112px); }
+.startHere__link { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 56px); align-items: end; text-decoration: none; color: var(--blue); }
+.startHere__plate { aspect-ratio: 16 / 10 !important; border-radius: 4px; }
+.startHere__body { display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px; }
+.startHere__kicker { align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: var(--dt); color: var(--dt-on); font-size: 13px; font-weight: 600; }
+.deskSec[data-tone="brand"] .startHere__kicker { box-shadow: inset 0 0 0 1px rgba(22, 48, 134, 0.25); }
+.startHere__title { font-family: var(--serif); font-size: clamp(36px, 4.2vw, 68px); line-height: 0.98; letter-spacing: -0.015em; }
+.startHere__ctx { font-size: 14px; color: var(--ink-3); }
+.startHere__proof { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; color: var(--ink-2); max-width: 40ch; }
+.startHere__go { margin-top: 10px; display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: 15px; }
+@media (hover: hover) and (pointer: fine) {
+  .startHere__link .plate img { transition: transform 1.1s var(--ease); }
+  .startHere__link:hover .plate img { transform: scale(1.03); }
+  .startHere__link:hover .startHere__go { color: var(--red); }
+}
+
+.deskSec__h { margin: 0 var(--pad) clamp(20px, 2.6vw, 34px); padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1; }
+.deskSec__extra { padding: 0 var(--pad); margin: -40px 0 clamp(56px, 7vw, 96px); font-size: 16px; }
+
+.deskElse { margin: 0 var(--pad) clamp(80px, 10vw, 140px); padding-top: 18px; border-top: 1px solid var(--rule-strong); }
+.deskElse__title { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 40px); margin: 0 0 18px; }
+.deskElse ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.deskElse__btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 12px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--paper); color: var(--blue); font-size: 15px; font-weight: 500; cursor: pointer; transition: border-color 0.3s, transform 0.3s var(--ease); }
+.deskElse__btn .deskTile__swatch { width: 22px; height: 22px; }
+.deskElse__btn:hover { border-color: var(--blue); transform: translateY(-2px); }
+
+/* full index, sorted by desk */
+.deskHead { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px 24px; margin: 0 var(--pad) clamp(28px, 3.6vw, 52px); padding-top: 18px; border-top: 1px solid var(--rule-strong); }
+.deskHead .workSection__title { padding: 0; margin: 0; gap: 16px; }
+.deskHead .workSection__title .deskTile__swatch { width: 0.42em; height: 0.42em; }
+.deskHead__roles { grid-column: 1; margin: 0; font-size: 15px; color: var(--ink-2); }
+.deskHead__open { grid-column: 2; grid-row: 1 / span 2; align-self: end; display: inline-flex; gap: 8px; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--dt); color: var(--dt-on); font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 0.3s var(--ease); }
+.deskSec[data-tone="brand"] .deskHead__open { box-shadow: inset 0 0 0 1px rgba(22, 48, 134, 0.25); }
+.deskHead__open:hover { transform: translateY(-2px); }
+
+@media (max-width: 1023px) {
+  .desks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .startHere__link { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 599px) {
+  .desks { gap: 8px; }
+  .deskTile { min-height: 0; padding: 16px 14px 12px; gap: 10px; }
+  .deskTile__label { font-size: 22px; }
+  .deskTile__roles { font-size: 12px; }
+  .deskTile__swatch { width: 20px; height: 20px; }
+  .deskHead { grid-template-columns: 1fr; }
+  .deskHead__open { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
+  .deskSec__extra { margin-top: -20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deskTile, .deskElse__btn, .deskHead__open { transition: none; }
+}
+
+/* home: role paths and the index, by desk */
+.paths__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.path { grid-template-columns: auto 1fr auto; align-items: center; }
+.path__swatch { width: 14px; height: 14px; }
+.path__label { grid-column: 2; }
+.path__arrow { grid-column: 3; }
+.path__proof { grid-column: 1 / -1; }
+.indexDesk + .indexDesk { margin-top: clamp(36px, 4.5vw, 64px); }
+.indexDesk__head { display: flex; align-items: center; gap: 14px; margin: 0 var(--pad) 6px; padding: 14px 0 12px; border-top: 1px solid var(--rule-strong); text-decoration: none; color: var(--blue); }
+.indexDesk__head .deskTile__swatch { width: 18px; height: 18px; }
+.indexDesk__label { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 38px); line-height: 1; }
+.indexDesk__open { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .indexDesk__head:hover .indexDesk__open { color: var(--red); } }
+.indexDesk__head { margin: 0 0 6px; }
+.indexDesk .workRow__door { visibility: hidden; }

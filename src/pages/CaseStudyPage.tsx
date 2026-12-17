@@ -16,6 +16,7 @@ import { useContentState } from "../lib/content";
 import { easeOutExpo } from "../lib/motion";
 import { ACTION_ROUTES, asset, DOOR_SHORT, getWork, isExternal, liveArtifacts, pad, sentence, type WorkItem } from "../lib/projects";
 import type { Artifact } from "../lib/types";
+import { deskSequence, rememberedDesk, type Desk } from "../lib/desks";
 
 const AgvModel = lazy(() => import("../components/agv/AgvModel"));
 const AgentEvalGame = lazy(() => import("../components/agent/AgentEvalGame"));
@@ -29,20 +30,25 @@ export function CaseStudyPage() {
   const idx = work.findIndex((w) => w.exhibit.id === id);
   if (idx === -1) return <NotFoundBody />;
   const item = work[idx];
-  const next = work[(idx + 1) % work.length];
-  const prev = work[(idx - 1 + work.length) % work.length];
+  // if the reader came in through a desk, prev/next follow that desk's reading order
+  const desk = rememberedDesk();
+  const seq = desk ? deskSequence(work, desk) : [];
+  const di = seq.findIndex((w) => w.exhibit.id === id);
+  const trail = desk && di >= 0 ? { desk, pos: di + 1, total: seq.length } : undefined;
+  const next = trail ? seq[(di + 1) % seq.length] : work[(idx + 1) % work.length];
+  const prev = trail ? seq[(di - 1 + seq.length) % seq.length] : work[(idx - 1 + work.length) % work.length];
 
   return (
     <PageShell title={`${item.exhibit.title} — Shreyash Ojha`} curtainLabel={item.exhibit.title}>
-      <CaseStudy key={item.exhibit.id} item={item} work={work} total={work.length} prev={prev} next={next} />
+      <CaseStudy key={item.exhibit.id} item={item} work={work} total={work.length} prev={prev} next={next} trail={trail} />
     </PageShell>
   );
 }
 
 type Sec = { id: string; label: string; title: string; body: ReactNode; wide?: boolean };
 
-function CaseStudy(props: { item: WorkItem; work: WorkItem[]; total: number; prev: WorkItem; next: WorkItem }) {
-  const { item, work, total, prev, next } = props;
+function CaseStudy(props: { item: WorkItem; work: WorkItem[]; total: number; prev: WorkItem; next: WorkItem; trail?: { desk: Desk; pos: number; total: number } }) {
+  const { item, work, total, prev, next, trail } = props;
   const { exhibit, door, meta } = item;
   const d = door.key;
   const artifacts = liveArtifacts(exhibit);
@@ -293,7 +299,7 @@ function CaseStudy(props: { item: WorkItem; work: WorkItem[]; total: number; pre
         </Link>
         <Link to={`/work/${next.exhibit.id}`} className="case__nextLink" data-d={next.door.key}>
           <span className="label">
-            Next project <Arrow dir="e" />
+            {trail ? `Next for ${trail.desk.label}, ${(trail.pos % trail.total) + 1} of ${trail.total}` : "Next project"} <Arrow dir="e" />
           </span>
           <span className="case__nextTitle">{next.exhibit.title}</span>
           <span className="case__nextCtx">{next.exhibit.context}</span>

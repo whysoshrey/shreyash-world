@@ -28,17 +28,17 @@
   "doors": [
     {
       "key": "ops",
-      "title": "Operational Systems",
+      "title": "Operations & Production",
       "thesis": "Automation. Instrumentation. Throughput."
     },
     {
       "key": "merch",
-      "title": "Merchandising Execution",
+      "title": "Merchandising & Retail",
       "thesis": "Planning cadence. Retail performance. Decisions."
     },
     {
       "key": "brand",
-      "title": "Brand & Product Experiences",
+      "title": "Marketing & Brand",
       "thesis": "Narrative, interface, experiential craft."
     },
     {
@@ -489,7 +489,7 @@
       {
         "id": "cartier-gtm-redirection",
         "title": "Cartier GTM Redirection",
-        "context": "Brand & Product Experiences",
+        "context": "Parsons — Digital Studio and Branding",
         "proof": "Two campaigns for Cartier: Concours de Formes, a launch plan for the 2026 Roadster staged with Mercedes-Maybach, and Cartier Rogue, the 2025 team campaign it grew from.",
         "problem": "Needed a clearer go-to-market direction aligned to brand positioning and campaign outcomes.",
         "approach": [

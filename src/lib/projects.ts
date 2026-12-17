@@ -12,7 +12,7 @@ export const WORK_DOORS: DoorKey[] = ["ops", "merch", "brand"];
 export const DOOR_SHORT: Record<DoorKey, string> = {
   ops: "Operations",
   merch: "Merchandising",
-  brand: "Brand & Product",
+  brand: "Marketing & Brand",
   cred: "Credentials",
 };
 

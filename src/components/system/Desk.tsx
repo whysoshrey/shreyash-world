@@ -72,7 +72,7 @@ function buildCards(work: WorkItem[]): DeskCard[] {
     art("models", R, "Cartier Rogue", "Casting board", "art-models", "760 / 1065", 1.5, 55, 11, -4, 0.6),
     plate("inzex-dashboards", 14, 57, 10.5, 5, 0.3),
     art("website", R, "Rogue website", "Digital flagship", "art-website", "1166 / 1215", 25.5, 54, 13.5, -2, 0.7),
-    art("gtm", "/work/cartier-gtm-redirection", "Cartier GTM Redirection", "Brand & Product Experiences", "rogue-3", "4 / 5", 40.5, 57, 11, 6, 0.5, "brand", { pos: "62% 30%" }),
+    art("gtm", "/work/cartier-gtm-redirection", "Cartier GTM Redirection", "Cartier campaigns, Parsons", "rogue-3", "4 / 5", 40.5, 57, 11, 6, 0.5, "brand", { pos: "62% 30%" }),
     plate("brand-3", 52.5, 54, 10, -5, 0.8),
     art("shelter", R, "Rogue out-of-home", "Bus shelter", "art-bus-shelter", "1 / 1", 63.5, 57, 12.5, 3, 0.4),
     art("agv-x", "/work/ops-1", "Autonomous WIP robot", "Exploded view", "agv-exploded", "750 / 720", 77, 54, 12.5, -4, 0.6, "ops"),
