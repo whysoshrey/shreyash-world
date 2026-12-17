@@ -7,92 +7,88 @@ import "./cartier-hub.css";
 
 type Key = "rogue" | "concours";
 
-const DIRECTIONS: { key: Key; to: string; name: string; line: string; text: string; img: string; alt: string; facts: [string, string][] }[] = [
-  {
-    key: "rogue",
-    to: ROGUE_PATH,
-    name: "Cartier Rogue",
-    line: "Power doesn’t look like it used to, but it still wears Cartier.",
-    text: "A campaign that recasts the jeweller of kings for a new sovereign: royalty that is earned, not inherited.",
-    img: "/assets/web/art-keyart-mask.webp",
-    alt: "Cartier Rogue key art: a model in a jewelled mask holding a raw crystal",
-    facts: [
-      ["Speaks to", "Cultural renegades, creatives and rule-breakers"],
-      ["Hero product", "The Palisade Jewel Bracelet"],
-      ["Goes out through", "Film, lookbook, billboards, airports, AR and a website"],
-    ],
-  },
-  {
-    key: "concours",
-    to: MAYBACH_PATH,
-    name: "Concours de Formes",
-    line: "Two roadsters. One for the wrist, one for the road.",
-    text: "A Cartier × Mercedes-Maybach pop-up in three acts that puts the clients of each house in front of the other.",
-    img: "/concours/hero.webp",
-    alt: "Concept render of the Concours de Formes exhibit frontage at dusk",
-    facts: [
-      ["Speaks to", "Clients of both houses, and Frieze-week New York"],
-      ["Hero product", "The Cartier Roadster, paired with a Maybach SL 680"],
-      ["Goes out through", "A filmed convoy, a five-room exhibit and an invite-only salon"],
-    ],
-  },
-];
-
 export function CartierHub() {
   const root = useRef<HTMLElement>(null);
   const [hover, setHover] = useState<Key | null>(null);
   usePageTheme(hover ? THEME[hover] : null, root);
 
+  const door = (key: Key) => ({
+    onMouseEnter: () => setHover(key),
+    onFocus: () => setHover(key),
+    onBlur: () => setHover(null),
+  });
+
   return (
     <article ref={root} className={`gtm${hover ? ` gtm--${hover}` : ""}`}>
       <header className="gtm__head">
-        <h1 className="gtm__title">Cartier GTM Redirection</h1>
+        <h1 className="gtm__title">From a campaign to a fitting</h1>
         <p className="gtm__lede">
-          Two go-to-market directions for Cartier from one Parsons School of Design project, both asking how the Maison reaches a new generation of
-          luxury clients. One answers with a campaign, the other with a room.
+          I rebuilt a Parsons School of Design team campaign for Cartier around one question: would showing how a Cartier watch borrows from a car
+          bring more people who have never bought a Cartier watch into a boutique to try one on?
+        </p>
+        <p className="gtm__status">
+          Independent concept, not commissioned by Cartier or Mercedes-Maybach. Parsons team project, February 2025; personal rebuild, 2026. Every
+          commercial figure is a planning assumption.
         </p>
       </header>
 
       <div className="gtm__doors" onMouseLeave={() => setHover(null)}>
-        {DIRECTIONS.map((d) => (
-          <Link
-            key={d.key}
-            to={d.to}
-            className={`gtmDoor gtmDoor--${d.key}${hover && hover !== d.key ? " is-dim" : ""}`}
-            onMouseEnter={() => setHover(d.key)}
-            onFocus={() => setHover(d.key)}
-            onBlur={() => setHover(null)}
-          >
-            <span className="gtmDoor__img">
-              <img src={asset(d.img)} alt={d.alt} />
+        <Link to={MAYBACH_PATH} className={`gtmDoor gtmDoor--concours gtmDoor--lead${hover === "rogue" ? " is-dim" : ""}`} {...door("concours")}>
+          <span className="gtmDoor__img">
+            <img src={asset("/concours/cradle-render.webp")} alt="Concept render: a Cartier Roadster set into the dashboard of a Maybach SL 680, ready to be lifted out" />
+          </span>
+          <span className="gtmDoor__body">
+            <span className="gtmDoor__tag">The current proposal · 2026</span>
+            <span className="gtmDoor__name">Concours de Formes</span>
+            <span className="gtmDoor__line">Two Roadsters. One for the wrist, one for the road.</span>
+            <span className="gtmDoor__text">
+              A Cartier Roadster sits in the dashboard of a Maybach SL 680. A specialist lifts it out and fits it to a visitor’s wrist, and the visit
+              ends at a boutique booking.
             </span>
-            <span className="gtmDoor__body">
-              <span className="gtmDoor__name">{d.name}</span>
-              <span className="gtmDoor__line">{d.line}</span>
-              <span className="gtmDoor__text">{d.text}</span>
-              <dl className="gtmDoor__facts">
-                {d.facts.map(([k, v]) => (
-                  <span key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </span>
-                ))}
-              </dl>
-              <span className="gtmDoor__cta">Open {d.name}</span>
+            <dl className="gtmDoor__facts">
+              <span>
+                <dt>Primary customer</dt>
+                <dd>Maybach-invited prospects who have never bought a Cartier watch</dd>
+              </span>
+              <span>
+                <dt>Hero product</dt>
+                <dd>The Cartier Roadster, returned in 2026</dd>
+              </span>
+              <span>
+                <dt>My role</dt>
+                <dd>Concept lead: research, experience design, art direction, feasibility and film</dd>
+              </span>
+            </dl>
+            <span className="gtmDoor__cta">Open Concours de Formes</span>
+          </span>
+        </Link>
+
+        <Link to={ROGUE_PATH} className={`gtmDoor gtmDoor--rogue gtmDoor--side${hover === "concours" ? " is-dim" : ""}`} {...door("rogue")}>
+          <span className="gtmDoor__img">
+            <img src={asset("/assets/web/art-bracelet-wrist.webp")} alt="The Palisade Jewel Bracelet worn on the wrist" />
+          </span>
+          <span className="gtmDoor__body">
+            <span className="gtmDoor__tag">Where it started · team campaign, 2025</span>
+            <span className="gtmDoor__name">Cartier Rogue</span>
+            <span className="gtmDoor__line">Power doesn’t look like it used to, but it still wears Cartier.</span>
+            <span className="gtmDoor__text">
+              Our class campaign for a proposed Palisade bracelet, with Ms. Jagmehak. Shown as we submitted it, with what I kept, what I cut and why.
             </span>
-          </Link>
-        ))}
+            <span className="gtmDoor__cta">Open Cartier Rogue</span>
+          </span>
+        </Link>
       </div>
 
       <section className="gtm__link" aria-labelledby="gtm-link">
         <h2 id="gtm-link" className="gtm__h2">
-          How the two connect
+          How one led to the other
         </h2>
         <p>
-          Cartier Rogue came first, in February 2025. One of its activations sent a fleet of Maybachs out as mobile Cartier galleries. That tie-in
-          became the whole of the second direction: Concours de Formes drops the street campaign and builds a co-created launch around one car and one
-          watch, with a budget, permits and a number it is judged on.
+          In our original campaign, we proposed using Maybachs as mobile jewellery galleries, one activation among many. In the rebuild I wanted the
+          car to explain the watch. I kept the filmed arrival for press, moved the design comparison indoors and made a fitting the next step. That
+          changed the business question from who might notice Cartier to who would actually visit a boutique.
         </p>
+        <p className="gtm__bridge">I use product and retail data to decide what a campaign should ask a shopper to do. This project is where I learned to start from that ask.</p>
       </section>
     </article>
   );

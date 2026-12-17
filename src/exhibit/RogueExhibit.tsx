@@ -69,34 +69,6 @@ function Shifts() {
 
 const BOARDS = [
   {
-    key: "mood",
-    name: "Setting and mood",
-    note: "Faded palace rooms, red drapery, candlelight and gold.",
-    pics: [
-      { f: web("art-mood-chandelier.webp"), alt: "Mood image: a chandelier in a derelict palace room" },
-      { f: web("art-mood-drape.webp"), alt: "Mood image: a woman in a tiara among red drapes" },
-      { f: web("art-mood-red.webp"), alt: "Mood image: a figure in motion in red and gold" },
-    ],
-  },
-  {
-    key: "models",
-    name: "Models",
-    note: "Faces for the new sovereign, in bold prints and heirloom jewellery.",
-    pics: [
-      { f: web("art-models.webp"), alt: "Casting board: models in patterned clothing" },
-      { f: web("art-models-pose.webp"), alt: "Casting board: a model posing in a puffed jacket" },
-    ],
-  },
-  {
-    key: "street",
-    name: "The campaign",
-    note: "Crowns, veils and pearls worn on city streets, alongside hoodies and caps.",
-    pics: [
-      { f: web("rogue-1.webp"), alt: "Campaign still: crowned models in sunglasses on a city street" },
-      { f: web("rogue-4.webp"), alt: "Campaign still: a model in a jewelled headdress beside a man in a patterned jacket" },
-    ],
-  },
-  {
     key: "product",
     name: "Hero product",
     note: "The Palisade Jewel Bracelet, carrying Cartier’s artistry alongside strength, empowerment and individuality.",
@@ -104,8 +76,15 @@ const BOARDS = [
       { f: web("art-bracelet-macro.webp"), alt: "The Palisade Jewel Bracelet, close up" },
       { f: web("art-bracelet-wrist.webp"), alt: "The Palisade Jewel Bracelet worn on the wrist" },
     ],
-  },
-  {
+  },  {
+    key: "street",
+    name: "The campaign",
+    note: "Crowns, veils and pearls worn on city streets, alongside hoodies and caps.",
+    pics: [
+      { f: web("rogue-1.webp"), alt: "Campaign still: crowned models in sunglasses on a city street" },
+      { f: web("rogue-4.webp"), alt: "Campaign still: a model in a jewelled headdress beside a man in a patterned jacket" },
+    ],
+  },  {
     key: "lookbook",
     name: "Lookbook",
     note: "Four spreads: the cover, Concrete Heirloom (jewellery born from city grit), Velvet Rebellion (softness meets strength) and the product.",
@@ -115,8 +94,24 @@ const BOARDS = [
       { f: rg("lookbook-3.webp"), alt: "Lookbook spread: Velvet Rebellion" },
       { f: rg("lookbook-4.webp"), alt: "Lookbook spread: the product" },
     ],
-  },
-];
+  },  {
+    key: "models",
+    name: "Models",
+    note: "Faces for the new sovereign, in bold prints and heirloom jewellery.",
+    pics: [
+      { f: web("art-models.webp"), alt: "Casting board: models in patterned clothing" },
+      { f: web("art-models-pose.webp"), alt: "Casting board: a model posing in a puffed jacket" },
+    ],
+  },  {
+    key: "mood",
+    name: "Setting and mood",
+    note: "Faded palace rooms, red drapery, candlelight and gold.",
+    pics: [
+      { f: web("art-mood-chandelier.webp"), alt: "Mood image: a chandelier in a derelict palace room" },
+      { f: web("art-mood-drape.webp"), alt: "Mood image: a woman in a tiara among red drapes" },
+      { f: web("art-mood-red.webp"), alt: "Mood image: a figure in motion in red and gold" },
+    ],
+  },];
 
 function Boards() {
   const [at, setAt] = useState(0);
@@ -183,13 +178,13 @@ const PHASES: { key: string; name: string; line: string; drops: Drop[] }[] = [
   {
     key: "amplify",
     name: "Amplify",
-    line: "Out-of-home in global cities, with the tagline on every placement.",
+    line: "Out-of-home in global cities.",
     drops: [
       { name: "Billboard", where: "Times Square", text: "Power doesn’t look like it used to, but it still wears Cartier.", pic: web("art-times-square.webp"), alt: "Cartier Rogue billboard in Times Square at night" },
       { name: "Billboard", where: "City tower", text: "The same line, run vertically on a tower wrap.", pic: web("art-billboard-tower.webp"), alt: "Cartier Rogue billboard on a city tower" },
       { name: "Bus shelters", where: "Street level", text: "Coming-soon posters at street level.", pic: web("art-bus-shelter.webp"), alt: "Cartier Rogue poster in a bus shelter" },
       { name: "Airports", where: "JFK, Heathrow, Paris Charles de Gaulle, Changi, Kansai", text: "Digital displays introducing the Palisade Jewel Bracelet to international travellers.", pic: web("art-airport.webp"), alt: "Cartier Rogue digital display in an airport" },
-      { name: "Website", where: "Online", text: "A campaign site with the product showcase and the Maybach collaboration.", pic: web("art-website.webp"), alt: "Mockup of the Cartier Rogue website" },
+      { name: "Website", where: "Online", text: "My campaign site mockup. Looking back, its first screen led with rings and a different headline, so the bracelet the ads promised went missing. The fix is below.", pic: web("art-website.webp"), alt: "Mockup of the Cartier Rogue website" },
     ],
   },
   {
@@ -197,9 +192,9 @@ const PHASES: { key: string; name: string; line: string; drops: Drop[] }[] = [
     name: "Activate",
     line: "Experiences that pull people from the feed to the street.",
     drops: [
-      { name: "Snap AR lens", text: "A Cartier lens built in Lens Studio, so the audience can try the look on themselves.", pic: rg("ar-lens-studio.webp"), alt: "Lens Studio screenshot of the Cartier AR lens in progress" },
+      { name: "Snap AR lens", text: "A Cartier lens prototyped in Lens Studio, so the audience could try the look on themselves.", pic: rg("ar-lens-studio.webp"), alt: "Lens Studio screenshot of the Cartier AR lens in progress" },
       { name: "AR treasure hunt", text: "Hidden AR finds that lead followers to the next activation.", pic: rg("ar-treasure-hunt.webp"), alt: "Phone screen showing the AR treasure hunt" },
-      { name: "Maybach × Cartier", where: "Luxury districts, VIP events, art fairs, nightlife", text: "Bespoke Maybachs turned into mobile Cartier galleries, with NFC tags for exclusive content and instant appointment booking, live DJ sets and limited-edition drops.", pic: web("art-maybach-boutique.webp"), alt: "A Maybach with its door open showing a Cartier display inside" },
+      { name: "Maybach × Cartier", where: "Luxury districts, VIP events, art fairs, nightlife", text: "We proposed bespoke Maybachs as mobile Cartier galleries, with NFC tags for exclusive content and instant appointment booking, live DJ sets and limited-edition drops.", pic: web("art-maybach-boutique.webp"), alt: "A Maybach with its door open showing a Cartier display inside" },
     ],
   },
 ];
@@ -280,12 +275,16 @@ export function RogueExhibit() {
     <article className="rg" ref={root}>
       <header className="rg-hero">
         <div className="rg-hero__copy">
-          <p className="rg-hero__kicker">A Cartier campaign concept</p>
+          <p className="rg-hero__kicker">Where it started · Parsons School of Design team campaign, February 2025</p>
           <h1 className="rg-hero__title">Cartier Rogue</h1>
           <p className="rg-hero__tag">Power doesn’t look like it used to, but it still wears Cartier.</p>
           <p className="rg-hero__lede">
             A reinterpretation of Cartier’s aristocratic heritage through modern rebellion, counterculture and subversive elegance, built as a
             campaign across editorial, out-of-home, digital and live activations.
+          </p>
+          <p className="rg-hero__status">
+            Made with Ms. Jagmehak; I led the films and the website mockup, and we shared creative direction. Shown as submitted, with my 2026 notes on
+            what I would change. A concept, not commissioned by Cartier.
           </p>
           <div className="rg-ctas">
             <a className="rg-btn" href={DECK} target="_blank" rel="noreferrer">
@@ -297,8 +296,8 @@ export function RogueExhibit() {
           </div>
         </div>
         <div className="rg-hero__art">
-          <img className="rg-hero__a" src={web("art-keyart-mask.webp")} alt="Key art: a model in a jewelled mask holding a raw crystal" />
-          <img className="rg-hero__b" src={web("art-keyart-leopard.webp")} alt="Key art: a crowned leopard beside a red gemstone" />
+          <img className="rg-hero__a" src={web("art-bracelet-wrist.webp")} alt="The Palisade Jewel Bracelet worn on the wrist" />
+          <img className="rg-hero__b" src={web("art-keyart-mask.webp")} alt="Key art: a model in a jewelled mask holding a raw crystal" />
         </div>
         <Shifts />
       </header>
@@ -310,7 +309,7 @@ export function RogueExhibit() {
         <dl className="rg-glance">
           <div>
             <dt>What</dt>
-            <dd>A sub-brand campaign for Cartier: the house’s heritage, worn by the people who now set culture rather than inherit it.</dd>
+            <dd>A campaign for Cartier: the house’s heritage, worn by people who earn their status rather than inherit it. We pitched it as a sub-brand; today I would run it as one Cartier campaign for one proposed bracelet, since a sub-brand implies its own products, prices and distribution.</dd>
           </div>
           <div>
             <dt>Who it speaks to</dt>
@@ -318,7 +317,7 @@ export function RogueExhibit() {
           </div>
           <div>
             <dt>Hero product</dt>
-            <dd>The Palisade Jewel Bracelet, carrying Cartier’s artistry alongside strength, empowerment and individuality.</dd>
+            <dd>The Palisade Jewel Bracelet, a proposed piece with angular links, carrying Cartier’s artistry alongside strength and individuality.</dd>
           </div>
           <div>
             <dt>Status</dt>
@@ -359,7 +358,7 @@ export function RogueExhibit() {
         <h2 id="rg-look" className="rg-h2">
           The look
         </h2>
-        <p className="rg-sub">Flip through the art direction boards.</p>
+        <p className="rg-sub">Flip through the art direction boards, starting with the product.</p>
         <Boards />
       </section>
 
@@ -371,6 +370,49 @@ export function RogueExhibit() {
         <Rollout />
       </section>
 
+      <section className="rg-band rg-band--ink" aria-labelledby="rg-now">
+        <h2 id="rg-now" className="rg-h2">
+          What I would change now
+        </h2>
+        <p className="rg-sub">My 2026 notes on our 2025 campaign. The deck stays as we submitted it.</p>
+        <div className="rg-now">
+          <div>
+            <h3>Give the wearer something they earned</h3>
+            <p>
+              “Rebellion” alone is hard to own: Cartier already plays classic against unconventional in Clash de Cartier. I would anchor Rogue in one
+              moment instead. An artist takes down the poster from their first solo show, closes the Palisade clasp and walks out to meet friends.
+              Their name on the poster is the achievement; the bracelet marks it. Whether that feels credible at the price, or reads truer as a gift, is
+              the first thing to ask real buyers.
+            </p>
+          </div>
+          <div>
+            <h3>Keep the bracelet in view, all the way to a booking</h3>
+            <ol className="rg-path">
+              <li>
+                <strong>Tease.</strong> One creator’s milestone and a close-up of one link. <em>Can viewers recall Cartier without prompting?</em>
+              </li>
+              <li>
+                <strong>Reveal.</strong> One wrist, the product name, the same silhouette on the first mobile screen. <em>Can they name the bracelet?</em>
+              </li>
+              <li>
+                <strong>Invite.</strong> “Reserve a Palisade fitting”, with location, time and an alternative if slots fill. <em>Bookings and drop-off by source.</em>
+              </li>
+              <li>
+                <strong>Follow up.</strong> One boutique adviser confirms the visit. <em>Attendance, and why visits were missed.</em>
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h3>Spend on fewer things first</h3>
+            <p>
+              Fund the creator film, one local display and the fitting page. Defer the airports, the AR treasure hunt, the drops and the DJ streams until
+              each can show which additional customers it reaches. The parked Maybach gallery becomes optional, and in the rebuild it turned into its
+              own idea.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="rg-band rg-band--rouge" aria-labelledby="rg-next">
         <div className="rg-next">
           <img src={web("art-maybach-boutique.webp")} alt="A Maybach with its door open showing a Cartier display inside" loading="lazy" />
@@ -379,8 +421,8 @@ export function RogueExhibit() {
               Where it led
             </h2>
             <p>
-              The Maybach × Cartier mobile galleries were one activation among many here. In the second direction they became the whole idea: a
-              co-created Cartier × Mercedes-Maybach launch built around one car and one watch.
+              We proposed the Maybach mobile galleries as one activation among many. In my rebuild the car stopped being a display case and started
+              explaining the product: a Roadster lifted out of a Maybach’s dashboard and fitted to the wrist, with a boutique booking as the next step.
             </p>
             <Link className="rg-btn rg-btn--light" to={MAYBACH_PATH}>
               Open Concours de Formes

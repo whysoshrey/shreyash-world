@@ -52,7 +52,7 @@ function TwoRoadsters() {
       onPointerCancel={onUp}
     >
       <figure className="cx-compare__side cx-compare__side--road">
-        <img src={img("sl680.webp")} alt="Mercedes-Maybach SL 680 in red, the first two-seat roadster in Maybach's history" draggable={false} />
+        <img src={img("sl680.webp")} alt="Mercedes-Maybach SL 680 in red, the first two-seater to carry the Maybach name" draggable={false} />
         <figcaption>For the road</figcaption>
       </figure>
       <figure className="cx-compare__side cx-compare__side--wrist" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
@@ -93,10 +93,10 @@ const ROUTE = [
     name: "Cartier Rogue",
     line: "The class project: a campaign with a Maybach tie-in.",
     text:
-      "A Cartier campaign platform across editorial, out-of-home and digital, with a Maybach tie-in, a travelling convoy, a film and a website.",
+      "Our team campaign for a proposed Palisade bracelet, across editorial, out-of-home and digital. One activation proposed Maybachs as mobile jewellery galleries; that is the idea this rebuild grew from.",
     pic: web("art-keyart-mask.webp"),
     alt: "Cartier Rogue key art: a model in a jewelled mask holding a raw crystal",
-    link: { href: ROGUE_FILM, label: "Watch the Rogue film" },
+    link: { href: ROGUE_FILM, label: "Watch the Rogue film (2025)" },
   },
   {
     when: "November 2026",
@@ -110,9 +110,9 @@ const ROUTE = [
   {
     when: "2026",
     name: "Concours de Formes",
-    line: "The convoy and the collaboration come back, with the rigour kept.",
+    line: "The car comes back, this time to explain the watch.",
     text:
-      "A co-created Cartier × Mercedes-Maybach pop-up in three acts, with a budget range, permits checked, a gated rollout and one number that decides whether it travels.",
+      "The collaboration returns as a three-act concept, but the pitch now rests on the fitting. After an outside review in December 2026 I cut it back to a pilot that has to beat a standard Cartier invitation before anything bigger is built.",
     pic: img("hero.webp"),
     alt: "Concept render of the Concours de Formes exhibit frontage at dusk",
   },
@@ -203,15 +203,15 @@ const PAIRS = [
   { id: "a", car: "Headlamp", watch: "Date lens", note: "Domed glass on both: one lights the road, one enlarges the date." },
   { id: "b", car: "Speedometer", watch: "Dial track", note: "The railway track follows the case, as the gauge follows its bezel." },
   { id: "c", car: "Wheel hub", watch: "Crown", note: "Both are gripped and turned: a knurled grip and a tapered nose." },
-  { id: "d", car: "Body rivet", watch: "Case screw", note: "Fixings left visible on purpose, so the build shows on the surface." },
+  { id: "d", car: "Body rivet", watch: "Bezel rivet", note: "Fixings left visible on purpose. The 2026 Roadster swapped its old lug screws for four rivets on the bezel." },
 ];
 const WATCH_ORDER = ["c", "a", "d", "b"];
 
 function PairGame() {
   const [picked, setPicked] = useState<string | null>(null);
-  const [done, setDone] = useState<string[]>([]);
+  const [done, setDone] = useState<string[]>(["a"]);
   const [miss, setMiss] = useState<string | null>(null);
-  const [last, setLast] = useState<string | null>(null);
+  const [last, setLast] = useState<string | null>("a");
   const byId = useMemo(() => Object.fromEntries(PAIRS.map((p) => [p.id, p])), []);
 
   const tryWatch = (id: string) => {
@@ -283,14 +283,27 @@ function PairGame() {
           )}
         </AnimatePresence>
         <p className="cx-game__score">
-          {all ? "All four matched. That shared language is what Room II puts on the wall." : `${done.length} of 4 matched`}
-          {done.length ? (
-            <button type="button" className="cx-link cx-link--btn" onClick={() => { setDone([]); setLast(null); setPicked(null); }}>
+          {all ? "All four matched. That shared language is what Room II puts on the wall." : done.length === 1 ? "The first pair is shown. Match the other three." : `${done.length} of 4 matched`}
+          {done.length > 1 ? (
+            <button type="button" className="cx-link cx-link--btn" onClick={() => { setDone(["a"]); setLast("a"); setPicked(null); }}>
               Reset
             </button>
           ) : null}
         </p>
       </div>
+      <details className="cx-static">
+        <summary>See all four pairs without playing</summary>
+        <ul>
+          {PAIRS.map((p) => (
+            <li key={p.id}>
+              <strong>
+                {p.car} × {p.watch}.
+              </strong>{" "}
+              {p.note}
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }
@@ -302,8 +315,8 @@ const ACTS = [
     key: "convoy",
     name: "The Convoy",
     tone: "cobalt",
-    line: "From Fifth Avenue to the West Side, at dusk, on camera.",
-    text: "A short procession of Maybachs brings press and invited clients. The Concours Car arrives last and is unveiled at the exhibit door, filmed for the hero film.",
+    line: "A filmed arrival for press, not the main event.",
+    text: "A short procession of Maybachs brings press and invited clients from Fifth Avenue to the West Side at dusk. The route is provisional: the filming permit, the procession permit and approval to display a car indoors all still have to be confirmed. The pilot runs without it.",
     pic: web("art-film-maybach.webp"),
     alt: "Film still of a Maybach at night",
   },
@@ -311,15 +324,15 @@ const ACTS = [
     key: "exhibit",
     name: "The Exhibit",
     tone: "rouge",
-    line: "Five rooms, twenty minutes, every room a pair.",
-    text: "Free, timed entry for six days. The visit is built to end at a fitting.",
+    line: "Compare, turn, try on.",
+    text: "Free, timed entry over the five days of Frieze week, 12–16 May 2027. Walk-ins get a short supervised demonstration and can book a boutique visit; the 45-minute fitting is for booked guests, so the room never promises more fittings than it can staff.",
   },
   {
     key: "salon",
     name: "The Salon",
     tone: "lemon",
     line: "Where the clients of one house meet the other.",
-    text: "Three invite-only evenings for the top clients of both houses: dinner, the Concours Edition, private fittings and test-drive bookings. Guests meet the other house only if they opt in.",
+    text: "Three invite-only evenings for clients of both houses: dinner, the proposed Concours Edition, private fittings and test-drive bookings. Guests meet the other house only if they opt in. Not part of the pilot.",
     pic: img("salon.webp"),
     alt: "Concept render of the salon evening",
   },
@@ -327,15 +340,15 @@ const ACTS = [
 
 const ROOMS = [
   { n: "0", name: "Façade and arrival", line: "Two houses, one door.", pic: "window.webp" },
-  { n: "I", name: "Parallel Lives", line: "They grew up together: the 1907 dashboard clock, 1909 in New York, St. Moritz 2003.", pic: "vitrine.webp" },
+  { n: "I", name: "Parallel Lives", line: "Two histories side by side: a 1907 Cartier dashboard clock, Cartier’s New York opening and Maybach’s founding in the same year, 1909, and St. Moritz 2003. Shared moments, not a shared clientele.", pic: "vitrine.webp" },
   { n: "II", name: "The Comparison Spine", line: "They share one language: car parts beside watch parts, at hand height.", pic: "spine-visitor.webp" },
-  { n: "III", name: "The Concours Car", line: "They made one together: a one-off SL 680 with a Roadster set into the dashboard, and a dial you can turn.", pic: "rotary.webp" },
+  { n: "III", name: "The Concours Car", line: "A proposed one-off SL 680 with a Roadster set into the dashboard, and a gauge you turn into a dial. A static mockup until Mercedes-Benz engineering signs off.", pic: "rotary.webp" },
   { n: "IV", name: "The Fitting Bar", line: "Now make it yours: try on a Roadster, book a consultation or a Maybach drive.", pic: "fitting.webp" },
 ];
 
 function Acts() {
   const [act, setAct] = useState(1);
-  const [room, setRoom] = useState(0);
+  const [room, setRoom] = useState(2);
   const a = ACTS[act];
 
   return (
@@ -392,7 +405,76 @@ function Acts() {
   );
 }
 
+/* ---------- 5. The sequence a visitor can describe ---------- */
+
+const SEQUENCE = [
+  { pic: "cradle-render.webp", step: "On the dashboard", text: "The Roadster sits in a gold cradle in the SL 680’s dashboard.", alt: "Concept render: a Cartier Roadster set into the dashboard of a Maybach SL 680" },
+  { pic: "rotary.webp", step: "Turned by hand", text: "A visitor turns the car’s gauge and watches it become the watch’s dial.", alt: "Concept render: a hand turning a brass dial that morphs a speedometer into a watch dial" },
+  { pic: "wrist.webp", step: "On the wrist", text: "A specialist lifts the watch out and closes the clasp. The empty cradle stays lit.", alt: "Concept render: a steel Cartier Roadster on a wrist beside the car’s red leather" },
+];
+
+function Sequence() {
+  return (
+    <div className="cx-seq">
+      <ol className="cx-seq__frames">
+        {SEQUENCE.map((f, i) => (
+          <li key={f.pic}>
+            <img src={img(f.pic)} alt={f.alt} />
+            <p>
+              <span className="cx-seq__n">{i + 1}</span>
+              <strong>{f.step}.</strong> {f.text}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <figure className="cx-seq__ref">
+        <img src={img("roadster-front.webp")} alt="Product photograph of the Cartier Roadster in steel" />
+        <figcaption>
+          Product reference: the Cartier Roadster in steel. The three frames are generated concept renders for atmosphere, so strap and case
+          proportions drift between them; product claims rest on the real watch.
+        </figcaption>
+      </figure>
+    </div>
+  );
+}
+
 /* ---------- Page ---------- */
+
+const CAPACITY: [string, string, string][] = [
+  ["Every slot shows up and books", "7 stations", "8 slots a day, so 40 per station over 5 days; 250 ÷ 40 = 6.25"],
+  ["80% attend, then half of those book", "16 stations", "250 ÷ (0.8 × 0.5) = 625 fittings to schedule, with no buffer"],
+  ["Four stations at the same rates", "64 bookings", "160 slots × 40%; about 38 of them new to Cartier watches"],
+];
+
+const COSTS: [string, string, string][] = [
+  ["Shared cash, full concept", "$1.3M–$2.4M", "Seven cost lines plus 15% contingency. Cars, watch stock, specialists and edition work are in kind and unpriced."],
+  ["Per scheduled consultation", "$5,200–$9,600", "Shared cash ÷ 250 bookings, before no-shows. Not an acquisition cost: some of these people would have bought anyway."],
+  ["Pilot", "To be quoted", "One staffed comparison table, one specialist demonstration and a bookable next step in an existing space."],
+];
+
+const TESTS = [
+  {
+    name: "Does the page land?",
+    text: "Five people who have never seen it get ten seconds with the first screen, then say what was marketed, what I did, whether it happened and what a visitor should do next. Fewer than four of five right means the opening gets rewritten.",
+  },
+  {
+    name: "Does the dashboard story help?",
+    text: "A tabletop mockup with printed watch and car details and a paper dial, against a product-only presentation, in rotating order. Can people describe the watch from memory, name the brand and find the next step? This exposes confusion; it cannot prove demand.",
+  },
+  {
+    name: "Does it bring people in?",
+    text: "Only with a partner: comparable invitees randomly split between a regular watch invitation and the experience, with the same timing and appointment supply. The pilot scales only if the lift clears a bar set before launch.",
+  },
+];
+
+const CORRECTIONS: [string, string][] = [
+  ["“Made for each other since 1909”", "Cartier opened in New York in 1909, the year a Maybach predecessor was founded. Same year, different events; the line is retired."],
+  ["Breitling and Bentley as a live comparison", "That partnership ended in 2021, so it no longer argues for anything about partners today."],
+  ["The closest precedent", "I had compared the idea with fixed dashboard clocks and missed Rolls-Royce’s Boat Tail, whose BOVET timepieces move between dashboard and wrist. It now leads the case."],
+  ["A “free” NYC film permit", "Where a permit is required, NYC charges $500 per 14-day period. Police assistance and the permit are separate questions."],
+  ["A six-day exhibit", "Frieze week, 12–16 May 2027, is five days."],
+  ["“150 of 250” as a headline", "It read like a result. It is a planning target with no baseline yet, and it now sits beside its cost and capacity."],
+];
 
 export function ConcoursExhibit() {
   const root = useRef<HTMLElement>(null);
@@ -407,28 +489,32 @@ export function ConcoursExhibit() {
 
   return (
     <article className="cx" ref={root}>
-      <header className="cx-hero">
+      <header className="cx-hero cx-hero--seq">
         <div className="cx-hero__copy">
-          <p className="cx-hero__kicker">Cartier × Mercedes-Maybach</p>
+          <p className="cx-hero__kicker">Cartier × Mercedes-Maybach · Concours de Formes</p>
           <h1 className="cx-hero__title">
-            Two roadsters.
+            Two Roadsters.
             <span>One for the wrist, one for the road.</span>
           </h1>
           <p className="cx-hero__lede">
-            Concours de Formes is a pop-up I designed to put a Cartier Roadster and a Maybach SL 680 in the same room, so the clients of each house
-            discover the other. It began as a Parsons School of Design class brief and was rebuilt as this case study.
+            Would showing how a Cartier watch borrows from a car make more people come to a boutique to try it on? In my proposed exhibit, a specialist
+            lifts a Roadster out of a Maybach’s dashboard and fits it to a visitor’s wrist.
+          </p>
+          <p className="cx-hero__status">
+            <strong>Independent concept.</strong> Parsons School of Design team project, 2025; personal rebuild, 2026. I led the research, experience
+            design, art direction and feasibility planning for the rebuild. Neither brand commissioned it, and every commercial figure is a planning
+            assumption.
           </p>
           <div className="cx-hero__ctas">
-            <a className="cx-btn" href={DECK} target="_blank" rel="noreferrer">
-              Open the deck <span className="cx-btn__meta">PDF, 25 pages</span>
+            <a className="cx-btn" href="#decision">
+              Skip to the decision
             </a>
-            <a className="cx-btn cx-btn--ghost" href={FILM} target="_blank" rel="noreferrer">
-              Watch the film
+            <a className="cx-btn cx-btn--ghost" href={DECK} target="_blank" rel="noreferrer">
+              Full deck <span className="cx-btn__meta">PDF, 25 pages</span>
             </a>
           </div>
         </div>
-        <TwoRoadsters />
-        <p className="cx-hero__hint">Drag the handle to compare.</p>
+        <Sequence />
       </header>
 
       <section className="cx-band cx-band--paper" aria-labelledby="cx-glance">
@@ -437,78 +523,207 @@ export function ConcoursExhibit() {
         </h2>
         <dl className="cx-glance">
           <div>
-            <dt>What</dt>
-            <dd>A co-created Cartier × Mercedes-Maybach launch: a filmed convoy, a public exhibit and an invite-only salon, in New York during Frieze week, May 2027.</dd>
+            <dt>The test</dt>
+            <dd>
+              Does a hands-on comparison between two Roadsters bring more first-time Cartier watch prospects to an attended boutique appointment than a
+              standard product invitation?
+            </dd>
           </div>
           <div>
-            <dt>Why these two</dt>
-            <dd>They share a design language and a clientele, and a history: a Cartier dashboard clock in 1907, the same founding year in 1909, Team Maybach at the Cartier Polo World Cup on Snow in 2003.</dd>
+            <dt>Who it is for</dt>
+            <dd>
+              Prospects invited by Maybach who are eligible for a watch fitting and have never bought a Cartier watch. Existing Cartier jewellery clients
+              count. Maybach tracks its own results separately.
+            </dd>
           </div>
           <div>
             <dt>Why a room, not an ad</dt>
-            <dd>Over 60% of people buy their watches in store, and 51% say trying them on is the main reason (Deloitte Swiss Watch Industry Study 2025). The Roadster’s best details are too small to see on a screen.</dd>
+            <dd>
+              In Deloitte’s Swiss Watch Industry Study 2025, over 60% of buyers purchase in store and 51% cite trying a watch on. That supports a fitting.
+              It says nothing yet about a Maybach tie-in, which is what the pilot has to show.
+            </dd>
           </div>
           <div>
-            <dt>Status</dt>
-            <dd>A speculative concept, not commissioned by either brand.</dd>
+            <dt>Why now</dt>
+            <dd>The Roadster, drawn from 1950s sports cars, returned in April 2026. The SL 680 is the first two-seater to carry the Maybach name.</dd>
+          </div>
+          <div>
+            <dt>The closest precedent</dt>
+            <dd>
+              Rolls-Royce’s Boat Tail has two BOVET timepieces that sit in the dashboard and come out to be worn, three years in development. That was a
+              private commission. This is a public demonstration that ends in a fitting anyone invited can book.
+            </dd>
+          </div>
+          <div>
+            <dt>Why Maybach would join</dt>
+            <dd>
+              The shared roadster form, and access to qualified Cartier clients through an opt-in salon. Before anything is signed it should be scored
+              against an invitation from Cartier alone, a design gallery and another car partner.
+            </dd>
           </div>
         </dl>
-      </section>
-
-      <section id="rogue" className="cx-band cx-band--rouge" aria-labelledby="cx-route">
-        <h2 id="cx-route" className="cx-h2">
-          How it got here
-        </h2>
-        <p className="cx-sub">Four stops, from a class brief to the final concept. Click a stop or drive on.</p>
-        <Route />
       </section>
 
       <section className="cx-band cx-band--lemon" aria-labelledby="cx-pairs">
         <h2 id="cx-pairs" className="cx-h2">
           The idea in one game
         </h2>
-        <p className="cx-sub">The Roadster was drawn from 1950s sports cars. Match each part of the car to the watch part it echoes.</p>
+        <p className="cx-sub">The Roadster was drawn from 1950s sports cars. The first pair is shown; match each remaining car part to the watch part it echoes.</p>
         <PairGame />
+        <div className="cx-side">
+          <p className="cx-side__label">Or compare them side by side. Drag the handle.</p>
+          <TwoRoadsters />
+        </div>
       </section>
 
       <section id="concours" className="cx-band cx-band--paper" aria-labelledby="cx-acts">
         <h2 id="cx-acts" className="cx-h2">
-          The pop-up, in three acts
+          The full concept, in three acts
         </h2>
+        <p className="cx-sub">The rooms that do the selling come first: compare in Room II, turn the dial in Room III, try it on in Room IV.</p>
         <Acts />
       </section>
 
-      <section className="cx-band cx-band--cobalt" aria-labelledby="cx-proof">
-        <h2 id="cx-proof" className="cx-h2">
-          How it would be judged
+      <section id="decision" className="cx-band cx-band--cobalt" aria-labelledby="cx-decision">
+        <h2 id="cx-decision" className="cx-h2">
+          The decision
         </h2>
+        <p className="cx-sub">
+          The full concept is what the idea could become. What I would actually ask a brand to fund first is the pilot, and it has to beat the cheaper
+          option.
+        </p>
+
+        <div className="cx-dec">
+          <div className="cx-dec__card">
+            <h3>Pilot first</h3>
+            <p>
+              One staffed comparison table, one specialist demonstration and a bookable boutique visit, in an existing space. No street convoy, no
+              modified car, no bespoke edition, no dinners.
+            </p>
+            <p className="cx-dec__meta">Beats: a standard Cartier product invitation to the same kind of guest.</p>
+          </div>
+          <div className="cx-dec__card">
+            <h3>Then the full concept</h3>
+            <p>
+              Convoy, five-room exhibit and three salon evenings in New York during Frieze week, May 2027. Only if the pilot clears its bar and both
+              houses’ own criteria hold.
+            </p>
+            <p className="cx-dec__meta">Paris and Milan are separate later decisions, not a schedule.</p>
+          </div>
+          <div className="cx-dec__card cx-dec__card--stop">
+            <h3>What stops it</h3>
+            <p>
+              No measurable lift over the standard invitation; a boutique that cannot release the appointments; no written partner commitment by 31
+              January 2027; no engineering sign-off, in which case the car stays a static mockup.
+            </p>
+          </div>
+        </div>
+
+        <h3 className="cx-h3">What is measured</h3>
         <div className="cx-proof">
           <p className="cx-proof__big">
             <span>150</span> of 250
+            <small>Planning target, not a result</small>
           </p>
           <p>
-            Booked consultations from people new to Cartier watches: the one number the pop-up is measured on. Paris (October 2027) and Milan (April 2028)
-            follow only if New York hits it. The plan also carries a sourced budget range, checked permits for the convoy and filming, and the open
-            questions for Cartier and Mercedes-Benz.
+            250 unique boutique bookings, 150 of them from people with no previous Cartier watch purchase. The number that decides the pilot is
+            different: the share of eligible invitees who attend a first Cartier watch consultation within 30 days, against a group sent the standard
+            invitation. Press, recall and Maybach’s own drives and deposits are reported separately, not folded into one score.
           </p>
-          <a className="cx-btn cx-btn--light" href={DECK} target="_blank" rel="noreferrer">
-            See the full plan in the deck
-          </a>
         </div>
+
+        <h3 className="cx-h3">Can the room deliver it?</h3>
+        <p className="cx-dec__intro">Five days, eight staffed hours a day, 45-minute fittings with a 15-minute reset. Illustrations, not staffing.</p>
+        <div className="cx-table" role="table" aria-label="Capacity check">
+          {CAPACITY.map(([a, b, c]) => (
+            <div role="row" key={a}>
+              <span role="cell">{a}</span>
+              <strong role="cell">{b}</strong>
+              <span role="cell">{c}</span>
+            </div>
+          ))}
+        </div>
+        <p className="cx-dec__intro">
+          That is why walk-ins get a short demonstration and a direct route to a boutique booking, and the long fitting is kept for booked guests. The
+          boutique has to hold its appointments before invitations go out: if the 250 visits fall within 25 boutique days, that is ten extra slots a day on top of normal business.
+        </p>
+
+        <h3 className="cx-h3">What it costs</h3>
+        <div className="cx-table" role="table" aria-label="Cost">
+          {COSTS.map(([a, b, c]) => (
+            <div role="row" key={a}>
+              <span role="cell">{a}</span>
+              <strong role="cell">{b}</strong>
+              <span role="cell">{c}</span>
+            </div>
+          ))}
+        </div>
+        <p className="cx-dec__intro">
+          Fit-out alone is about half the cash, priced from a permanent-store benchmark; a temporary build needs its own quotes. The proposed 50/50
+          split covers cash only.
+        </p>
+        <a className="cx-btn cx-btn--light" href={DECK} target="_blank" rel="noreferrer">
+          Budget lines, gates and risks in the deck
+        </a>
       </section>
 
-      <section className="cx-band cx-band--paper" aria-labelledby="cx-role">
+      <section className="cx-band cx-band--paper" aria-labelledby="cx-test">
+        <h2 id="cx-test" className="cx-h2">
+          How I would test it next
+        </h2>
+        <p className="cx-sub">Not done yet. The first two I can run on my own; the third needs a brand.</p>
+        <ol className="cx-tests">
+          {TESTS.map((t, i) => (
+            <li key={t.name}>
+              <span className="cx-tests__n">{i + 1}</span>
+              <h3>{t.name}</h3>
+              <p>{t.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="cx-note">
+          The interview question I expect: “With a fraction of this budget, what is the last thing you would cut?” The comparison, the fitting and a
+          measured handoff to the boutique. Everything else has to earn its place.
+        </p>
+      </section>
+
+      <section id="rogue" className="cx-band cx-band--rouge" aria-labelledby="cx-route">
+        <h2 id="cx-route" className="cx-h2">
+          How it got here
+        </h2>
+        <p className="cx-sub">Four stops, from a class brief to this proposal. Click a stop or drive on.</p>
+        <Route />
+      </section>
+
+      <section className="cx-band cx-band--paper" aria-labelledby="cx-fixed">
+        <h2 id="cx-fixed" className="cx-h2">
+          What I corrected
+        </h2>
+        <p className="cx-sub">
+          An outside review of the case in December 2026 caught these. The page above is corrected; the deck still carries the earlier wording.
+        </p>
+        <dl className="cx-fixes">
+          {CORRECTIONS.map(([a, b]) => (
+            <div key={a}>
+              <dt>{a}</dt>
+              <dd>{b}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="cx-band cx-band--paper cx-band--rule" aria-labelledby="cx-role">
         <h2 id="cx-role" className="cx-h2">
           My part
         </h2>
         <dl className="cx-glance cx-glance--role">
           <div>
             <dt>Research</dt>
-            <dd>The feasibility study, and the shared design language and clientele of Cartier and Maybach.</dd>
+            <dd>The feasibility study, and the design language and history Cartier and Maybach share.</dd>
           </div>
           <div>
             <dt>Concept</dt>
-            <dd>The three acts, the five rooms and the experience principles.</dd>
+            <dd>The three acts, the five rooms, the fitting and the experience principles.</dd>
           </div>
           <div>
             <dt>Visuals</dt>
@@ -516,23 +731,43 @@ export function ConcoursExhibit() {
           </div>
           <div>
             <dt>Film</dt>
-            <dd>My own storyboard, each scene generated one by one, then edited and graded in DaVinci Resolve.</dd>
+            <dd>
+              The 2025 film: my own storyboard, each scene generated one by one, then edited and graded in DaVinci Resolve. It belongs to the original
+              class project.
+            </dd>
           </div>
         </dl>
+        <div className="cx-story">
+          <h3>A 15-second storyboard for the rebuild</h3>
+          <ol>
+            <li>
+              <span>0–3s</span> A headlamp cuts to the magnified date.
+            </li>
+            <li>
+              <span>3–7s</span> A hand turns the gauge into a dial.
+            </li>
+            <li>
+              <span>7–11s</span> The specialist lifts the watch and closes the clasp.
+            </li>
+            <li>
+              <span>11–15s</span> The empty cradle stays lit. “Two Roadsters. Book a fitting.”
+            </li>
+          </ol>
+        </div>
         <p className="cx-note">
-          Concept lead. Team: Ms. Jagmehak, presentation assembly and out-of-home and airport mockups. Class project, 16 February 2025, rebuilt in 2026 with
-          research and drafting support from an AI assistant (Claude). Renders were generated in Midjourney from my prompts and art direction, and are labelled
-          as concept renders in the deck.
+          Team: Ms. Jagmehak, presentation assembly and out-of-home and airport mockups, on the 2025 class project (16 February 2025). Rebuilt in 2026
+          with research and drafting support from an AI assistant (Claude). Renders were generated in Midjourney from my prompts and art direction and
+          are labelled as concept renders.
         </p>
         <div className="cx-hero__ctas">
           <a className="cx-btn" href={DECK} target="_blank" rel="noreferrer">
-            Open the deck <span className="cx-btn__meta">PDF, 25 pages</span>
+            Full deck <span className="cx-btn__meta">PDF, 25 pages</span>
           </a>
           <a className="cx-btn cx-btn--ghost" href={FILM} target="_blank" rel="noreferrer">
-            Watch the film
+            Watch the original film (2025)
           </a>
           <Link className="cx-link" to={ROGUE_PATH}>
-            See the other direction, Cartier Rogue
+            See where it started, Cartier Rogue
           </Link>
         </div>
       </section>
