@@ -22,7 +22,7 @@ const SHIFTS = [
 ];
 
 const PHASES = [
-  { k: "Tease", t: "Key art first: a jewelled mask, a raw crystal and a crowned panther. The symbols before the story.", f: web("art-keyart-mask.webp"), alt: "Key art: a model in a jewelled mask holding a raw crystal" },
+  { k: "Tease", t: "Key art comes first: a jewelled mask, a raw crystal and a crowned panther, shown before the story is told.", f: web("art-keyart-mask.webp"), alt: "Key art: a model in a jewelled mask holding a raw crystal" },
   { k: "Reveal", t: "The brand film and the campaign ad introduce the new sovereign on city streets.", f: web("art-film-rogue.webp"), alt: "Film still: a young man in a cap and tracksuit on a city street" },
   { k: "Amplify", t: "Out-of-home in global cities: Times Square, tower wraps, bus shelters and airport screens.", f: web("art-times-square.webp"), alt: "The Cartier Rogue billboard in Times Square" },
   { k: "Activate", t: "A Snap AR lens, an AR treasure hunt and Maybachs parked as mobile Cartier galleries in luxury districts.", f: web("art-maybach-boutique.webp"), alt: "A Maybach with its door open, a Cartier display inside" },
@@ -63,11 +63,11 @@ export function RogueExhibit() {
         <div className="cc-split">
           <div>
             <h2 id="rg-overview" className="cc-h2">
-              Cartier’s heritage, worn by people who earn it.
+              Cartier’s royal heritage, worn by people who make their own status.
             </h2>
             <p className="cc-lead">
-              Rogue reinterprets the house of kings for a generation that declares its own status: a campaign across editorial, out-of-home, digital and live
-              activations, built around one piece of jewellery.
+              Rogue retold the jeweller of kings for a generation that declares its own status. The campaign ran across editorial, out-of-home, digital and live
+              activations, all built around one piece of jewellery.
             </p>
           </div>
           <dl className="cc-facts">
@@ -109,8 +109,8 @@ export function RogueExhibit() {
           </div>
           <p className="cc-body">
             Cartier’s story is one of royalty. Louis-François Cartier founded the house in 1847, and in 1902 King Edward VII called it “jeweller of kings, and the king
-            of jewellers”. Rogue keeps the craft, built on Cartier’s four creation principles of line, shape, proportion and detail, and hands the crown to someone
-            new.
+            of jewellers”. Rogue keeps the craft, which rests on Cartier’s four creation principles of line, shape, proportion and detail, and gives the crown to a new kind of
+            wearer.
           </p>
         </div>
         <div className="cc-aud">
@@ -179,7 +179,7 @@ export function RogueExhibit() {
           <div>
             <span className="cc-label">How I would run it now</span>
             <h2 id="rg-now" className="cc-h2">
-              One bracelet, one earned moment, one booking.
+              Today I would follow one bracelet to a booking.
             </h2>
           </div>
           <p className="cc-lead">
@@ -198,21 +198,21 @@ export function RogueExhibit() {
         <p className="cc-cap">Concept renders, 2026, generated with ChatGPT image generation from my prompts and art direction.</p>
         <div className="cc-role cc-role--three">
           <div>
-            <h3 className="cc-h3">An achievement, not an attitude</h3>
+            <h3 className="cc-h3">Mark an achievement</h3>
             <p>
-              “Rebellion” is hard to own: Cartier already plays the classic against the unconventional in Clash de Cartier. So the film follows one moment. An
-              artist takes down the poster from her first solo show and closes the Palisade clasp. The show is the achievement; the bracelet marks it.
+              “Rebellion” is hard to own, because Cartier already plays the classic against the unconventional in Clash de Cartier. The film follows one moment
+              instead: an artist takes down the poster from her first solo show and closes the Palisade clasp. The bracelet marks what she has achieved.
             </p>
           </div>
           <div>
-            <h3 className="cc-h3">The bracelet in view, all the way to a booking</h3>
+            <h3 className="cc-h3">Keep the bracelet in view until the booking</h3>
             <p>
-              Tease one link in close-up; reveal one wrist and the product name; invite people to reserve a Palisade fitting; follow up through one boutique adviser.
-              Each step is measured: recall, product naming, bookings by source and attendance.
+              The tease shows one link in close-up. The reveal shows one wrist and names the product. The invitation asks people to reserve a Palisade fitting, and
+              one boutique adviser follows up. Each step has a measure: recall, product naming, bookings by source and attendance.
             </p>
           </div>
           <div>
-            <h3 className="cc-h3">Fewer places to spend</h3>
+            <h3 className="cc-h3">Spend in fewer places</h3>
             <p>
               Fund the creator film, one local display and the fitting page first. Airports, the AR treasure hunt and the drops wait until each can show which new
               customers it reaches. The parked Maybach gallery became its own idea.
@@ -230,8 +230,8 @@ export function RogueExhibit() {
               Concours de Formes
             </span>
             <span className="cc-body">
-              We proposed Maybachs as mobile jewellery galleries, one activation among many. In my rebuild the car stopped being a display case and started explaining
-              the product: a Roadster lifted out of the dashboard and fitted to the wrist.
+              In 2025 we proposed Maybachs as mobile jewellery galleries, one activation among many. In my rebuild the car explains the product: a Roadster is
+              lifted out of the dashboard and fitted to the wrist.
             </span>
             <span className="cc-next__go">Open Concours de Formes</span>
           </span>

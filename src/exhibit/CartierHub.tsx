@@ -22,13 +22,13 @@ export function CartierHub() {
         </h1>
         <div className="cc-split cc-hubhead__body">
           <p className="cc-lead">
-            Two campaigns for Cartier. The first, a 2025 team project, built a world around a bracelet. The second, my rebuild, asks a harder question: can a car
-            explain a watch well enough that someone who has never bought a Cartier watch books a fitting?
+            These are two campaigns for Cartier. The first, a 2025 team project, built a world around a bracelet. The second is my rebuild, and it tests whether a
+            car can explain a watch well enough that someone who has never bought a Cartier watch books a fitting.
           </p>
           <div>
             <p className="cc-body">
-              Independent concepts from Digital Studio and Branding at Parsons School of Design. Not commissioned by Cartier or Mercedes-Benz; every commercial figure
-              is a planning assumption.
+              Both are independent concepts from Digital Studio and Branding at Parsons School of Design. Neither Cartier nor Mercedes-Benz commissioned them, and
+              every commercial figure is a planning assumption.
             </p>
             <div className="cc-actions">
               <a className="cc-btn" href={CONCOURS_DECK} target="_blank" rel="noreferrer">

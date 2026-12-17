@@ -33,9 +33,9 @@ const YEARS = [
 const ROOMS = [
   { n: "0", k: "Façade and arrival", d: "The Concours Car seen through one tall window. The convoy ends here." },
   { n: "I", k: "Parallel Lives", d: "Two histories side by side: the 1907 clock, 1909, St. Moritz 2003." },
-  { n: "II", k: "The Comparison Spine", d: "Car parts beside watch parts at hand height, so each pair is compared up close." },
+  { n: "II", k: "The Comparison Spine", d: "Car parts and watch parts side by side at hand height, so visitors can compare each pair up close." },
   { n: "III", k: "The Concours Car", d: "The one-off SL 680 and a brass dial that turns a speedometer into the Roadster’s face." },
-  { n: "IV", k: "The Fitting Bar", d: "A specialist fits the Roadster. The visit is built to end here, with a booking." },
+  { n: "IV", k: "The Fitting Bar", d: "A specialist fits the Roadster. The visit is designed to end here, with a booking." },
 ];
 
 const SPEC: [string, string][] = [
@@ -82,7 +82,7 @@ export function ConcoursExhibit() {
             </h1>
           </div>
           <div className="cc-hero__aside">
-            <p>The Cartier Roadster was drawn from 1950s sports cars. This campaign launches it beside one: a watch set into a Maybach’s dashboard, lifted out and fitted to your wrist.</p>
+            <p>Cartier based the Roadster on 1950s sports cars. This campaign launches the 2026 Roadster with a Maybach SL 680: the watch sits in the car’s dashboard, and a Cartier specialist lifts it out and fits it to your wrist.</p>
             <div className="cc-actions">
               <a className="cc-btn" href={CONCOURS_DECK} target="_blank" rel="noreferrer">
                 Campaign deck <small>PDF, {CONCOURS_DECK_PAGES} pages</small>
@@ -96,11 +96,11 @@ export function ConcoursExhibit() {
         <div className="cc-split">
           <div>
             <h2 id="cc-overview" className="cc-h2">
-              A launch built to end at a fitting.
+              Every part of the launch ends at a fitting.
             </h2>
             <p className="cc-lead">
-              Concours de Formes pairs the 2026 Cartier Roadster with the Mercedes-Maybach SL 680: a filmed convoy, a five-room exhibit in New York and an
-              invite-only salon, all leading to the same moment, the watch on your wrist and a boutique appointment booked.
+              Concours de Formes launches the 2026 Cartier Roadster with the Mercedes-Maybach SL 680 in three parts: a filmed convoy, a five-room exhibit in New
+              York and an invite-only salon. Each one closes the same way, with the watch on a guest’s wrist and a boutique appointment booked.
             </p>
           </div>
           <dl className="cc-facts">
@@ -137,17 +137,17 @@ export function ConcoursExhibit() {
           <div>
             <span className="cc-label">The insight</span>
             <h2 id="cc-insight" className="cc-h2">
-              Watches are bought on the wrist. The Roadster’s best story is too small to see on a screen.
+              People buy watches after trying them on.
             </h2>
           </div>
           <div>
             <p className="cc-body">
-              The Roadster’s dial borrows a speedometer’s railway track; its date lens is shaped like a headlamp. At 35 to 39 millimetres across, none of that reads in a
-              social post. It reads in the hand, next to the car it came from.
+              The Roadster’s dial uses a speedometer’s railway track, and its date lens is shaped like a headlamp. On a case 35 to 39 millimetres across, those
+              details are lost in a social post. They are easy to see when you hold the watch next to a car.
             </p>
             <p className="cc-body">
-              So the objective is not awareness. It is to bring people who have never bought a Cartier watch to a fitting, and measure how many go on to book a
-              boutique consultation.
+              The objective is to bring people who have never bought a Cartier watch to a fitting, and to measure how many of them then book a boutique
+              consultation.
             </p>
           </div>
         </div>
@@ -177,8 +177,8 @@ export function ConcoursExhibit() {
             </h2>
           </div>
           <p className="cc-lead">
-            A one-off SL 680 carries a Roadster in its dashboard. A specialist lifts it out and fits it to your wrist. That single gesture is the film, the
-            exhibit’s climax and the reason to book.
+            A one-off SL 680 carries a Roadster in its dashboard, and a specialist lifts it out and fits it to your wrist. The film, the last room of the exhibit
+            and the invitation to book all rest on that one gesture.
           </p>
         </div>
         <ol className="cc-board" aria-label="Fifteen-second film storyboard">
@@ -195,8 +195,9 @@ export function ConcoursExhibit() {
           ))}
         </ol>
         <p className="cc-note">
-          The closest precedent is Rolls-Royce’s Boat Tail, whose BOVET timepieces move between dashboard and wrist after three years in development. That was a
-          private commission for one owner. Concours de Formes makes the same gesture public, and ends it at a fitting anyone invited can book.
+          The closest precedent is the Rolls-Royce Boat Tail. BOVET spent three years developing its pair of timepieces, which move between the dashboard and
+          the wrist. Boat Tail was a private commission for one couple. Concours de Formes shows the same gesture in public and ends it at a fitting that any
+          invited guest can book.
         </p>
       </section>
 
@@ -205,12 +206,12 @@ export function ConcoursExhibit() {
           <div>
             <span className="cc-label">Why these two</span>
             <h2 id="cc-why" className="cc-h2">
-              One design language, at two scales.
+              The car and the watch share one design language at two scales.
             </h2>
           </div>
           <p className="cc-lead">
-            Cartier calls itself a watchmaker of shapes; Maybach builds its cars around the same restraint. Every room in the exhibit pairs a Maybach part with the
-            Roadster detail it echoes, so visitors reach the conclusion themselves.
+            Cartier calls itself a watchmaker of shapes, and Maybach designs its cars with similar restraint. The exhibit puts each Maybach part next to the
+            Roadster detail that resembles it and lets visitors see the likeness for themselves.
           </p>
         </div>
         <div className="cc-pairs">
@@ -251,24 +252,24 @@ export function ConcoursExhibit() {
             </li>
           ))}
         </ol>
-        <p className="cc-cap">Shared moments, not a partnership: they make the pairing credible. Sources in the deck’s appendix.</p>
+        <p className="cc-cap">None of these dates is a formal partnership, but together they make the pairing credible. Sources are in the deck’s appendix.</p>
       </section>
 
       <section className="cc-sec cc-sec--flush" aria-labelledby="cc-exp" id="concours">
         <figure className="cc-bleed" style={{ margin: "0 calc(-1 * var(--pad))" }}>
           <img src={pic("facade")} alt="An ivory stone gallery on a wet New York street at dusk; the red SL 680 lit behind one tall window" loading="lazy" />
-          <figcaption className="cc-cap">Concept render. The exhibit’s frontage on the West Side, read from across the street.</figcaption>
+          <figcaption className="cc-cap">Concept render: the front of the exhibit on the West Side, seen from across the street.</figcaption>
         </figure>
         <div className="cc-split" style={{ marginTop: "clamp(56px, 7vw, 104px)" }}>
           <div>
             <span className="cc-label">The experience</span>
             <h2 id="cc-exp" className="cc-h2">
-              Three acts, one week in May.
+              The launch runs in three acts over one week in May.
             </h2>
           </div>
           <p className="cc-lead">
-            New York, Frieze week, 12–16 May 2027. The city’s collectors are already out looking at objects; the exhibit gives them one more, and a reason to
-            stay twenty minutes.
+            It runs in New York during Frieze week, 12–16 May 2027, when the city’s collectors are already out looking at objects. The exhibit gives them one
+            more to see and a reason to stay for twenty minutes.
           </p>
         </div>
 
@@ -277,8 +278,9 @@ export function ConcoursExhibit() {
             <span className="cc-act__n">Act I</span>
             <h3 className="cc-h3">The Convoy</h3>
             <p className="cc-body">
-              Press and invited clients arrive in chauffeured Maybachs. The Concours Car comes last and is unveiled at the door, filmed for the launch film and
-              social. The route is set with the NYPD and the city’s film office; a filmed run on a quieter day is the fallback.
+              Press and invited clients arrive in chauffeured Maybachs. The Concours Car comes last and is unveiled at the door, and the arrival is filmed for the
+              launch film and social media. The route is agreed with the NYPD and the city’s film office. If that falls through, the run is filmed on a
+              quieter day.
             </p>
           </div>
           <figure className="cc-bleed">
@@ -290,7 +292,7 @@ export function ConcoursExhibit() {
           <div className="cc-act__text">
             <span className="cc-act__n">Act II</span>
             <h3 className="cc-h3">The Exhibit</h3>
-            <p className="cc-body">Free, timed entry. Five rooms in twenty minutes, every room a pair.</p>
+            <p className="cc-body">Entry is free and timed. The five rooms take about twenty minutes.</p>
             <ol className="cc-rooms">
               {ROOMS.map((r) => (
                 <li key={r.n}>
@@ -311,7 +313,7 @@ export function ConcoursExhibit() {
             <div className="cc-trio cc-trio--two">
               <figure>
                 <img src={pic("room-iii")} alt="Room III: the SL 680 on a burgundy plinth; a hand turns a brass dial" loading="lazy" />
-                <figcaption className="cc-cap">Room III. Turning the dial morphs a speedometer into the Roadster’s face.</figcaption>
+                <figcaption className="cc-cap">Room III. Turning the brass dial changes a speedometer into the Roadster’s face.</figcaption>
               </figure>
               <figure>
                 <img src={pic("room-iv")} alt="Room IV: a specialist fits the Roadster on a guest’s wrist at a leather bar" loading="lazy" />
@@ -367,7 +369,7 @@ export function ConcoursExhibit() {
           <div>
             <span className="cc-label">Audience and journey</span>
             <h2 id="cc-aud" className="cc-h2">
-              Who it is for, and the one action that counts.
+              Who it is for, and how it is judged.
             </h2>
           </div>
           <p className="cc-lead">
@@ -392,7 +394,7 @@ export function ConcoursExhibit() {
 
         <div className="cc-pathhead">
           <h3 className="cc-h3">Appointment path</h3>
-          <p>Measured end to end, with a number at every step.</p>
+          <p>Each step has its own measure.</p>
         </div>
         <ol className="cc-path">
           <li>
@@ -418,7 +420,7 @@ export function ConcoursExhibit() {
         </ol>
         <div className="cc-pathhead">
           <h3 className="cc-h3">Public path</h3>
-          <p>Free and timed. Walk-ins get a short supervised demonstration and a direct route to book; it counts as reach, not as the result.</p>
+          <p>Entry is free and timed. Walk-ins get a short supervised demonstration and a direct way to book. This path counts as reach; the campaign is judged on the appointment path.</p>
         </div>
         <ol className="cc-path cc-path--public">
           <li>
@@ -445,12 +447,12 @@ export function ConcoursExhibit() {
           <div>
             <span className="cc-label">Launch plan</span>
             <h2 id="cc-plan" className="cc-h2">
-              Prove it small. Then New York.
+              A small pilot has to work before New York.
             </h2>
           </div>
           <p className="cc-lead">
             Before anything is built, a pilot in an existing Cartier space has to bring more first-time watch clients to a consultation than a standard invitation
-            does. Every later step has a gate, and Paris and Milan only happen if New York earns them.
+            does. Each later step has a gate, and Paris and Milan go ahead only if New York earns them.
           </p>
         </div>
         <ol className="cc-gates">
@@ -495,7 +497,7 @@ export function ConcoursExhibit() {
       <section className="cc-sec cc-sec--flush" aria-labelledby="cc-role">
         <span className="cc-label">My part</span>
         <h2 id="cc-role" className="cc-h2">
-          From the research to the final frame.
+          I led the concept from research to final images.
         </h2>
         <div className="cc-role">
           <div>
@@ -541,8 +543,8 @@ export function ConcoursExhibit() {
               Cartier Rogue
             </span>
             <span className="cc-body">
-              Our 2025 team campaign for a Palisade bracelet. One of its activations parked Maybachs as mobile Cartier galleries. I kept the car and gave it a job:
-              explaining the watch.
+              Our 2025 team campaign for a Palisade bracelet. One of its activations used parked Maybachs as mobile Cartier galleries. Concours de Formes keeps the
+              car and uses it to explain the watch.
             </span>
             <span className="cc-next__go">See the original campaign</span>
           </span>
