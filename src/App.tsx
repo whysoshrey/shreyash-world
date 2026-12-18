@@ -16,6 +16,7 @@ import "./styles/site.css";
 
 const CartierHub = lazy(() => import("./exhibit/CartierHub").then((m) => ({ default: m.CartierHub })));
 const RogueExhibit = lazy(() => import("./exhibit/RogueExhibit").then((m) => ({ default: m.RogueExhibit })));
+const GenesisExhibit = lazy(() => import("./exhibit/GenesisExhibit").then((m) => ({ default: m.GenesisExhibit })));
 const ConcoursExhibit = lazy(() => import("./exhibit/ConcoursExhibit").then((m) => ({ default: m.ConcoursExhibit })));
 
 /** Cartier GTM Redirection: an overview and two campaign pages, each in its own colour. */
@@ -27,6 +28,17 @@ function Cartier(props: { which: "hub" | "rogue" | "concours" }) {
         {props.which === "rogue" ? <RogueExhibit /> : props.which === "concours" ? <ConcoursExhibit /> : <CartierHub />}
       </Suspense>
       <ChapterPager />
+    </PageShell>
+  );
+}
+
+/** Genesis 2.2 has its own page, styled after its campaign posts. */
+function Genesis() {
+  return (
+    <PageShell title="Genesis 2.2 — Shreyash Ojha" curtainLabel="Genesis 2.2">
+      <Suspense fallback={<LoadingScreen />}>
+        <GenesisExhibit />
+      </Suspense>
     </PageShell>
   );
 }
@@ -110,6 +122,7 @@ function AnimatedRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/work" element={<WorkPage />} />
         <Route path={`/work/${CARTIER_ID}`} element={<Cartier which="hub" />} />
+        <Route path="/work/brand-1" element={<Genesis />} />
         <Route path="/work/:id" element={<WorkOrCredential />} />
         <Route path="/credentials" element={<CredentialsPage />} />
         <Route path="/about" element={<AboutPage />} />
