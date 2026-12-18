@@ -1991,6 +1991,12 @@ body.cmRoute::after {
   .menuBtn {
     display: inline-flex;
   }
+  .siteMenu {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+  .siteMenu__nav, .siteMenu__foot { flex-shrink: 0; }
   .hero {
     min-height: auto;
   }
@@ -2226,6 +2232,7 @@ body.cmRoute::after {
   .evidence__value {
     font-size: 64px;
   }
+  .siteFooter__nav { flex-wrap: wrap; gap: 24px 14px; }
   .siteFooter__bottom {
     flex-direction: column;
     align-items: flex-start;
@@ -2742,7 +2749,7 @@ body.cmRoute::after {
 .plate .plate__word, .deskCard__print .plate__word { font-size: min(14.5cqw, 200px); }
 .plate--large .plate__figure { font-size: min(30cqw, 380px); }
 .onCoarse { display: none; }
-@media (max-width: 900px) { .onFine { display: none; } .onCoarse { display: inline; } }
+@media (max-width: 900px), (max-width: 1024px) and (pointer: coarse) { .onFine { display: none; } .onCoarse { display: inline; } }
 .cmModelPoster { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; background: #050505; }
 .cmModelPoster img { width: 100%; height: 100%; object-fit: contain; }
 .cmModelPoster figcaption { position: absolute; left: 16px; bottom: 14px; font-size: 12px; letter-spacing: 0.04em; color: rgba(236, 232, 225, 0.65); }
@@ -3665,7 +3672,10 @@ a { text-underline-offset: 0.18em; }
   .lead { display: flex; flex-direction: column; min-height: 0; padding-bottom: 32px; }
   .lead__sheet { display: none; }
   .lead__cover { box-shadow: 14px 14px 0 var(--red); margin-right: 14px; }
-  .lead__name { font-size: clamp(76px, 22vw, 132px); margin-top: 28px; }
+  /* The prints sit below the cover here. Independent parallax would cover the contact links. */
+  .lead__cover, .leadPrint { transform: none !important; }
+  .lead__name { font-size: min(22vw, 132px); margin-top: 28px; }
+  .lead__value { margin-top: max(18px, 4.5vw); }
   .lead__prints { min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: -18px; padding: 0 4px; }
   .leadPrint { position: relative; inset: auto !important; width: auto !important; }
   .leadPrint--maybach { display: none; }
@@ -3685,7 +3695,16 @@ a { text-underline-offset: 0.18em; }
 .leadPrint--maybach { top: 3%; left: 0; }
 .leadPrint--agv { top: 58%; left: -15%; }
 .leadPrint--waste { top: 56%; right: 0; }
-@media (max-width: 900px) { .leadPrint__plate strong { font-size: 30px; } }
+@media (max-width: 1024px) {
+  .lead__name .lines__mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+}
+@media (min-width: 901px) and (max-width: 1024px) {
+  .leadPrint--agv { left: 0; }
+}
+@media (max-width: 900px) {
+  .leadPrint__plate strong { font-size: min(7.2vw, 30px); }
+  .leadPrint__plate { padding: min(2vw, 10px); }
+}
 @media (max-width: 900px) {
   .page--campaign .cmHero { grid-template-columns: minmax(0, 1fr); }
   .page--campaign .cmChips { order: 2; }
@@ -3807,9 +3826,10 @@ a { text-underline-offset: 0.18em; }
 .endorser__sources a .arrow { width: 13px; height: 13px; }
 @media (hover: hover) and (pointer: fine) { .endorser__sources a:hover { background: var(--paper-3); } }
 @media (max-width: 900px) {
-  .endorser { grid-template-columns: 1fr; }
-  .endorser__letter { flex-direction: row; align-items: center; }
-  .endorser__thumb { width: 140px; flex: none; }
+  .endorser { grid-template-columns: minmax(0, 1fr); }
+  .endorser__letter { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .endorser__letter .credItem__link { margin-left: 0; }
+  .endorser__thumb { width: min(38%, 140px); flex: none; }
   .endorser__cols { grid-template-columns: 1fr; }
 }
 
@@ -3875,7 +3895,7 @@ a { text-underline-offset: 0.18em; }
 .journeyList { display: none; }
 .journey__close { font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 66ch; margin: 28px 0 0; }
 .journey__close strong { color: var(--blue); }
-@media (max-width: 1000px) {
+@media (max-width: 1024px) {
   .track { display: none; }
   .journeyList { display: flex; flex-direction: column; list-style: none; margin: 28px 0 0; padding: 0 0 0 4px; position: relative; }
   .journeyList::before { content: ""; position: absolute; left: 10px; top: 8px; bottom: 8px; width: 3px; background: var(--blue); }
@@ -3888,7 +3908,7 @@ a { text-underline-offset: 0.18em; }
   .journeyList__note { font-size: 15px; color: var(--ink-2); }
 }
 /* the list stays available to screen readers on wide screens */
-@media (min-width: 1001px) { .journeyList { display: block; position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (min-width: 1025px) { .journeyList { display: block; position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 
 .roles { padding: clamp(80px, 9vw, 140px) var(--pad) 0; }
 .roles__head { margin-bottom: clamp(20px, 2.5vw, 36px); }
@@ -3947,6 +3967,9 @@ a { text-underline-offset: 0.18em; }
 .case__title--long { max-width: none; }
 .roles__list { gap: 24px; }
 .role { padding: clamp(26px, 2.4vw, 30px); }
+@media (max-width: 1024px) {
+  .fact__value, .result2__value { white-space: normal; }
+}
 @media (max-width: 760px) { .facts, .results2 { row-gap: 34px; } }
 
 /* =========================================================
@@ -3965,7 +3988,7 @@ a { text-underline-offset: 0.18em; }
 /* NV-01 — paths by role */
 .paths { position: relative; z-index: 4; margin: clamp(36px, 5vw, 64px) var(--pad) 0; }
 .paths__title { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin: 0 0 12px; }
-.paths__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+.paths__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
 .path { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 18px 18px 20px 0; height: 100%; text-decoration: none; color: var(--blue); border-bottom: 1px solid var(--rule); }
 .paths__list li + li .path { padding-left: 18px; border-left: 1px solid var(--rule); }
 .path__label { font-family: var(--serif); font-size: clamp(22px, 1.9vw, 28px); line-height: 1.05; }
@@ -4045,6 +4068,12 @@ a { text-underline-offset: 0.18em; }
   .docViewer__body { margin-bottom: env(safe-area-inset-bottom); }
 }
 
+@media (max-width: 900px) and (max-height: 500px) {
+  .siteMenu { padding-block: calc(var(--header-h) + 8px) max(12px, env(safe-area-inset-bottom)); }
+  .siteMenu__link { font-size: clamp(32px, 10svh, 50px); }
+  .siteMenu__foot { padding-top: 10px; }
+}
+
 /* Small labels: nothing under 12px on a phone */
 @media (max-width: 760px) {
   :root { --fs-label: 12px; }
@@ -4122,13 +4151,17 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: rgba(22, 48, 
   .agv__stage { aspect-ratio: 1 / 1; min-height: 0; }
   .agv__card { min-height: 0; }
 }
-@media (max-width: 520px) {
+@media (max-width: 540px) {
   .agv__bar { left: 8px; bottom: 8px; gap: 6px; }
   .agv__zoom { top: 40px; right: 8px; bottom: auto; flex-direction: column; gap: 6px; }
   .agvSpecs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .agvSpecs dd { font-size: 20px; }
   .agv__seg button, .agv__btn { padding: 0 10px; font-size: 12px; }
   .agv__hint { font-size: 12px; }
+}
+@media (max-width: 359px) {
+  .agv__seg button, .agv__bar .agv__btn { padding-inline: 6px; letter-spacing: 0.04em; }
+  .agv__zoom { top: 34px; flex-direction: row; }
 }
 @media (pointer: coarse) {
   .agv__seg button, .agv__btn { min-height: 44px; }
@@ -4565,7 +4598,6 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: rgba(22, 48, 
 }
 
 /* home: role paths and the index, by desk */
-.paths__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .path { grid-template-columns: auto 1fr auto; align-items: center; }
 .path__swatch { width: 14px; height: 14px; }
 .path__label { grid-column: 2; }
@@ -4579,3 +4611,8 @@ a, button, summary, [role="button"] { -webkit-tap-highlight-color: rgba(22, 48, 
 @media (hover: hover) and (pointer: fine) { .indexDesk__head:hover .indexDesk__open { color: var(--red); } }
 .indexDesk__head { margin: 0 0 6px; }
 .indexDesk .workRow__door { visibility: hidden; }
+@media (max-width: 599px) {
+  .path { padding-right: 0; }
+  .indexDesk__head { gap: 10px; }
+  .indexDesk__open { flex: none; white-space: nowrap; }
+}

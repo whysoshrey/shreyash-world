@@ -39,9 +39,20 @@ export default function AgvModel() {
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   // phones get a wider shot so the whole robot fits the square stage
-  const [homeZoom] = useState(() => (typeof window !== "undefined" && window.innerWidth < 640 ? 1.38 : 1));
+  const [homeZoom, setHomeZoom] = useState(() => (typeof window !== "undefined" && window.innerWidth < 640 ? 1.38 : 1));
   const [zoom, setZoom] = useState(homeZoom);
   const [resetKey, setResetKey] = useState(0);
+
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 640px)");
+    const refit = () => {
+      const fit = wide.matches ? 1 : 1.38;
+      setHomeZoom(fit);
+      setZoom(fit);
+    };
+    wide.addEventListener("change", refit);
+    return () => wide.removeEventListener("change", refit);
+  }, []);
 
   useEffect(() => {
     const el = box.current;

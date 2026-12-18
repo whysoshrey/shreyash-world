@@ -284,11 +284,19 @@
   .cc-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .cc-pair__text { grid-column: 1 / -1; }
 }
+@media (max-width: 640px), (max-width: 960px) and (max-height: 540px) {
+  /* Keep the product visible and start the text on the dark part of the fade. */
+  .cc-hero { --art-height: clamp(320px, 54svh, 540px); min-height: 92svh; }
+  .cc-hero__img { object-position: 58% 30%; height: var(--art-height); }
+  .cc-hero__copy { padding-top: calc(var(--art-height) * 0.78); }
+  .cc .cc-hero::after {
+    height: var(--art-height);
+    background: linear-gradient(180deg, rgba(15, 13, 12, 0.4), transparent 30%, transparent 52%, var(--noir) 94%);
+  }
+}
 @media (max-width: 640px) {
   .cc { font-size: 16px; }
-  .cc-hero { min-height: 92vh; }
-  .cc-hero__img { object-position: 58% 30%; height: 62%; }
-  .cc-hero::after { background: linear-gradient(180deg, rgba(15, 13, 12, 0.4) 0%, rgba(15, 13, 12, 0) 20%, rgba(15, 13, 12, 0) 40%, var(--noir) 62%, var(--noir) 100%); }
+  .cc-hero__title { font-size: min(17.5vw, 64px); }
   .cc-role.cc-role--three { grid-template-columns: minmax(0, 1fr); }
   .cc-facts, .cc-stats, .cc-board, .cc-aud, .cc-kpis, .cc-role, .cc-phases, .cc-trio, .cc-path { grid-template-columns: minmax(0, 1fr); }
   .cc-g-6, .cc-g-4, .cc-g-8, .cc-g-3 { grid-column: span 12; }
