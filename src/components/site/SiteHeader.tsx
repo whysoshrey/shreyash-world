@@ -24,7 +24,7 @@ export function SiteHeader(props: { name: string; positioning: string; links: Si
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
   const cv = links.find((l) => l.label.toLowerCase() === "cv");
 
-  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => setOpen(false), [location.key]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -43,8 +43,13 @@ export function SiteHeader(props: { name: string; positioning: string; links: Si
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
+    // Rotation can replace the mobile toggle with the full navigation.
+    const mobile = window.matchMedia("(max-width: 900px)");
+    const closeOnResize = () => { if (!mobile.matches) setOpen(false); };
+    mobile.addEventListener("change", closeOnResize);
     window.addEventListener("keydown", onKey);
     return () => {
+      mobile.removeEventListener("change", closeOnResize);
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
       menuBtnRef.current?.focus();
